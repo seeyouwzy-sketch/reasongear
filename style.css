@@ -82,6 +82,11 @@ h1 span{font-size:1.06em;letter-spacing:-.015em;font-weight:600}
 .meta span+span{display:inline-flex;align-items:center;gap:12px}
 .meta span+span:before{content:"";width:3px;height:3px;background:#8393a0;border-radius:50%}
 #signing{color:#374f62;font-weight:500}
+.diagnostic-link{
+  display:inline-flex;align-items:center;gap:5px;min-height:36px;
+  font-size:13px;font-weight:500;color:var(--accent);
+}
+.diagnostic-link:hover{text-decoration:underline;text-underline-offset:4px}
 #first-open a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 footer{
   position:absolute;
