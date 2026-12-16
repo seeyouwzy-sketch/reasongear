@@ -9,6 +9,8 @@ if (location.protocol === 'file:') {
   link.querySelector('svg').style.display = 'none'
 }
 let timer
+// Simulated only. Keep the two paths visibly distinct even on an immediate click.
+const ultraThinkingMs = 5500
 
 function stop() {
   clearTimeout(timer)
@@ -20,18 +22,20 @@ function showResult(phase) {
   const light = phase === 'light'
   demo.dataset.phase = phase
   element('keep').hidden = true
-  element('play').disabled = light
+  element('play').disabled = light || phase === 'thinking'
   element('timer').textContent = '✓'
   element('effort').textContent = light ? '轻度' : 'Ultra'
   const copy = {
     light: ['已降至轻度', '这条消息用轻度推理回答。'],
-    keep: ['已保留 Ultra', '你取消了这次降档，继续用 Ultra。'],
+    thinking: ['已保留 Ultra', '本次使用原档回答。'],
+    keep: ['已保留 Ultra', '再试一次，等倒计时结束就能体验轻度。'],
     done: ['已恢复 Ultra', '回答结束，下一条消息仍从 Ultra 开始。']
   }
   const [title, message] = copy[phase]
   element('change').textContent = title
   element('status').textContent = message
   if (light) timer = setTimeout(() => showResult('done'), 1700)
+  if (phase === 'thinking') timer = setTimeout(() => showResult('keep'), ultraThinkingMs)
 }
 
 function start() {
@@ -70,6 +74,10 @@ document.querySelectorAll('[data-open]').forEach(button => {
         event.clientY < b.top || event.clientY > b.bottom) dialog.close()
   })
 })
-demo.addEventListener('close', stop)
+demo.addEventListener('close', () => {
+  if (!demo.open) stop()
+})
 element('play').addEventListener('click', start)
-element('keep').addEventListener('click', () => showResult('keep'))
+element('keep').addEventListener('click', () => {
+  if (demo.dataset.phase === 'waiting') showResult('thinking')
+})

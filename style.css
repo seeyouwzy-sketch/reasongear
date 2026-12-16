@@ -73,12 +73,16 @@ h1 span{font-size:1.06em;letter-spacing:-.015em;font-weight:600}
   transition:background .16s,transform .16s,box-shadow .16s;
 }
 .primary{color:#fff;background:#0c2639;box-shadow:0 4px 8px #17374c13,0 1px 2px #1126331a,inset 0 1px 0 #ffffff24}
-.primary svg{width:21px;height:21px}
+.primary svg{width:18px;height:21px;transform:translateY(-1px)}
 .primary:hover{background:#153c55;box-shadow:0 5px 17px #1e446425}
+.secondary{background:#ffffff6e;border:1px solid #16384e2b}
+.secondary:hover{background:#fff;box-shadow:0 3px 12px #17344b0a}
 .button:active{transform:scale(.975)}
 .meta{font-size:13px;line-height:1.6;margin:20px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;color:#596c7c}
 .meta span+span{display:inline-flex;align-items:center;gap:12px}
 .meta span+span:before{content:"";width:3px;height:3px;background:#8393a0;border-radius:50%}
+#signing{color:#374f62;font-weight:500}
+#first-open a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 footer{
   position:absolute;
   bottom:max(3.6svh,env(safe-area-inset-bottom),18px);
@@ -143,8 +147,16 @@ li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;
 #effort{margin-left:auto;font-weight:500;color:var(--muted)}
 .conversation{display:flex;flex-direction:column;align-items:center;padding:25px 20px}
 .question{align-self:end;padding:9px 15px;background:#e6eff8;color:#133450;font-size:15px;border-radius:19px 19px 4px 19px}
-.answer{align-self:start;line-height:24px;margin:22px 0 28px;visibility:hidden}
-#demo[data-phase="done"] .answer,#demo[data-phase="keep"] .answer{visibility:visible}
+.response{align-self:start;line-height:24px;min-height:24px;margin:22px 0 28px}
+#answer,#thinking{display:none}
+#demo[data-phase="thinking"] #thinking{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:15px}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,60%,100%{opacity:.32;transform:translateY(1px)}30%{opacity:1;transform:translateY(-2px)}}
+#demo:is([data-phase="light"],[data-phase="done"],[data-phase="keep"]) #answer{display:block;animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(3px)}}
 .toast{background:#fff;box-shadow:0 6px 21px #10375b12,0 1px 2px #19405a08;border:1px solid #cce0ec;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;height:58px}
 .toast strong{font-weight:600;font-size:15px}
 #keep{border-radius:11px;background:#e3f3fd;color:#006690;padding:9px 14px;font-weight:600;font-size:14px;margin-left:9px}
@@ -185,7 +197,7 @@ li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;
   .summary{font-size:clamp(14px,3.88vw,17px);margin-top:19px}
   .actions{gap:12px;margin-top:34px}
   .button{height:50px;font-size:16px;padding:0 21px;gap:8px}
-  .primary svg{width:19px;height:19px}
+  .primary svg{width:17px;height:20px}
   .meta{font-size:12px;gap:10px;margin-top:18px}
   .meta span+span{gap:10px}
   dialog{padding:27px 23px 24px;border-radius:21px}
@@ -196,6 +208,7 @@ li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;
   .demo-footer{align-items:center;min-height:45px}
 }
 @media(max-width:365px){
+  .meta,.meta span+span{gap:6px;font-size:11px}
   nav{gap:12px;font-size:12px}
   .brand{font-size:16px}
   .button{font-size:15px;padding:0 16px}

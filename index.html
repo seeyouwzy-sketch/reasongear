@@ -8,8 +8,8 @@
   <meta name="description" content="ReasonGear 是一款 macOS 菜单栏工具。遇到独立的小问题，自动调低 Codex 的推理档位，答完恢复原档。">
   <link rel="icon" href="./reasongear.png">
   <link rel="preload" as="image" href="./powder.jpg">
-  <link rel="stylesheet" href="./style.css?v=ddd4523fa3">
-  <script src="./app.js?v=214ee682eb" defer></script>
+  <link rel="stylesheet" href="./style.css?v=e308e00afc">
+  <script src="./app.js?v=4104391e1f" defer></script>
 </head>
 <body>
   <div class="page">
@@ -25,7 +25,11 @@
       <h1>让 <span>Codex</span> 自动切档</h1>
       <p class="summary">简单问题临时调低推理档位，答完自动恢复。</p>
       <div class="actions">
-        <button class="button primary" data-open="demo" aria-haspopup="dialog">
+        <a class="button primary" id="download" aria-describedby="requirements" href="./ReasonGear-1.0.0-arm64.dmg" download="ReasonGear-1.0.0-arm64.dmg">
+          <svg width="20" height="23" viewBox="0 0 24 27" aria-hidden="true"><path fill="currentColor" d="M17.5 0c.14 1.49-.51 3.05-1.47 4.17-.97 1.16-2.59 2.03-4.07 1.91-.2-1.43.53-3.03 1.52-4.05C14.53.91 16.25.12 17.5 0ZM22.97 19.37c-.42 1.03-.62 1.5-1.15 2.42-1.15 2-2.77 4.47-4.79 4.5-1.84.03-2.32-1.24-4.79-1.23-2.46.01-3.01 1.26-4.85 1.23-2.02-.03-3.55-2.25-4.7-4.24C-.53 16.41-.88 9.8 3.45 7.24c2.17-1.28 4.49-1.29 6.99-.29 1.25.5 1.65.49 2.94-.01 1.73-.68 5.78-1.97 8.82 1.69-3.79 2.27-3.67 8.28.77 10.74Z"/></svg>
+          下载 Mac 版
+        </a>
+        <button class="button secondary" data-open="demo" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9.6" stroke="currentColor" stroke-width="1.6"/>
             <path fill="currentColor" d="M10 8.6c0-.58.51-.83.98-.53l5.06 3.33c.46.28.46.92 0 1.2l-5.06 3.33c-.47.3-.98.05-.98-.53z"/>
@@ -33,7 +37,7 @@
           看看演示
         </button>
       </div>
-      <p class="meta"><span>Mac 版 1.0.0</span><span>通过 Apple 公证后开放下载</span></p>
+      <p class="meta" id="requirements"><span>1.0.0</span><span>macOS 14+</span><span>Apple 芯片</span><span id="signing">未经 Apple 公证</span></p>
     </main>
     <footer>
       <button class="coffee" data-open="support" aria-haspopup="dialog">
@@ -63,12 +67,13 @@
   <dialog id="install" aria-labelledby="install-title">
     <form method="dialog"><button class="close" aria-label="关闭"></button></form>
     <h2 id="install-title">安装指南</h2>
-    <p class="caption">适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，需安装 Codex 桌面端。</p>
+    <p class="caption">需要 Apple 芯片、macOS 14 或更高版本和 Codex 桌面端。</p>
     <ol>
       <li><h3>拖入「应用程序」</h3><p>打开下载的 DMG，将 ReasonGear 拖入「应用程序」。如果正在升级，请先退出旧版。</p></li>
       <li><h3>使用 ChatGPT 登录</h3><p>打开 ReasonGear，在浏览器中完成授权。如果已经登录，点「开启自动切档」即可。</p></li>
       <li><h3>回到 Codex</h3><p>ReasonGear 会等任务结束，再重启 Codex 一次。菜单栏图标出现对勾后，照常提问就好。</p></li>
     </ol>
+    <p class="fine" id="first-open">App 已使用 Developer ID 签名，尚未通过 Apple 公证。若首次打开时 Mac 提示无法验证，请先确认来源可信，再参阅 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 的打开说明</a>。</p>
   </dialog>
 
   <dialog id="privacy" aria-labelledby="privacy-title">
@@ -86,7 +91,7 @@
   <dialog id="demo" aria-labelledby="demo-title">
     <form method="dialog"><button class="close" aria-label="关闭"></button></form>
     <h2 id="demo-title">试试自动切档</h2>
-    <p class="caption">网页演示，不消耗额度。</p>
+    <p class="caption">耗时为模拟效果，不消耗额度。</p>
     <div class="window">
       <div class="toolbar">
         <i aria-hidden="true"></i>Codex
@@ -94,7 +99,10 @@
       </div>
       <div class="conversation">
         <p class="question">把「明天见」翻译成英文</p>
-        <div class="answer" id="answer">See you tomorrow.</div>
+        <div class="response" role="status" aria-atomic="true">
+          <span id="thinking">思考中<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span id="answer" lang="en">See you tomorrow.</span>
+        </div>
         <div class="toast">
           <span id="ring">
             <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" pathLength="1"/></svg>
