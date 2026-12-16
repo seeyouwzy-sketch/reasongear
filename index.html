@@ -2,81 +2,116 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ReasonGear · 为 Codex 自动切换推理档位</title>
-  <meta name="description" content="在同一段 Codex 会话里，独立小问题临时用最低档，回答后恢复原档。下载适用于 Apple 芯片 Mac 的 ReasonGear。">
-  <meta name="theme-color" content="#f2faff">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>ReasonGear · 让 Codex 自动切档</title>
+  <meta name="description" content="ReasonGear 是一款 macOS 菜单栏工具。遇到独立的小问题，自动调低 Codex 的推理档位，答完恢复原档。">
   <link rel="icon" href="./reasongear.png">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="preload" as="image" href="./powder.jpg">
+  <link rel="stylesheet" href="./style.css?v=ddd4523fa3">
+  <script src="./app.js?v=214ee682eb" defer></script>
 </head>
 <body>
-  <div class="landscape" aria-hidden="true"></div>
-  <main>
-    <section class="intro" aria-labelledby="title">
-      <img class="icon" src="./reasongear.png" width="146" height="146" alt="">
-      <h1 id="title">ReasonGear</h1>
-      <h2>为 Codex 自动切换推理档位</h2>
-      <p class="summary">独立小问题临时用最低档，答完恢复原档。<br>复杂任务和依赖前文的追问，尽量保留原档。</p>
+  <div class="page">
+    <img class="snow" src="./powder.jpg" alt="" fetchpriority="high">
+    <header>
+      <div class="brand"><img src="./reasongear.png" width="45" height="45" alt="">ReasonGear</div>
+      <nav aria-label="帮助">
+        <button data-open="install">安装指南</button>
+        <button data-open="privacy">数据与隐私</button>
+      </nav>
+    </header>
+    <main>
+      <h1>让 <span>Codex</span> 自动切档</h1>
+      <p class="summary">简单问题临时调低推理档位，答完自动恢复。</p>
       <div class="actions">
-        <a class="primary" href="./ReasonGear-0.9.1-arm64.dmg" download="ReasonGear-0.9.1-arm64.dmg" id="download">
-          <svg width="20" height="23" viewBox="0 0 24 27" aria-hidden="true"><path fill="currentColor" d="M17.5 0c.14 1.49-.51 3.05-1.47 4.17-.97 1.16-2.59 2.03-4.07 1.91-.2-1.43.53-3.03 1.52-4.05C14.53.91 16.25.12 17.5 0ZM22.97 19.37c-.42 1.03-.62 1.5-1.15 2.42-1.15 2-2.77 4.47-4.79 4.5-1.84.03-2.32-1.24-4.79-1.23-2.46.01-3.01 1.26-4.85 1.23-2.02-.03-3.55-2.25-4.7-4.24C-.53 16.41-.88 9.8 3.45 7.24c2.17-1.28 4.49-1.29 6.99-.29 1.25.5 1.65.49 2.94-.01 1.73-.68 5.78-1.97 8.82 1.69-3.79 2.27-3.67 8.28.77 10.74Z"/></svg>
-          下载 Mac 版
-        </a>
-        <button class="secondary" data-open="demo">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.8 16.5 12 10 16.2Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>
+        <button class="button primary" data-open="demo" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.6" stroke="currentColor" stroke-width="1.6"/>
+            <path fill="currentColor" d="M10 8.6c0-.58.51-.83.98-.53l5.06 3.33c.46.28.46.92 0 1.2l-5.06 3.33c-.47.3-.98.05-.98-.53z"/>
+          </svg>
           看看演示
         </button>
       </div>
-      <p class="metadata">0.9.1 试用版<span>·</span>DMG 731 KB<span>·</span>Apple 芯片<span>·</span>macOS 14+</p>
-      <p class="notice">尚未通过 Apple 公证，首次打开可能受限。<button data-open="install">安装说明</button></p>
-    </section>
-  </main>
-  <footer>
-    <nav aria-label="下载帮助">
-      <button data-open="privacy">数据与隐私</button>
-      <button data-open="verify">校验安装包</button>
-    </nav>
-    <p>独立开发的 macOS 菜单栏工具，与 OpenAI 无隶属关系。</p>
-  </footer>
-  <dialog id="install" aria-labelledby="install-title">
-    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
-    <h2 id="install-title">安装 ReasonGear</h2>
-    <ol>
-      <li>在 Apple 芯片 Mac 上安装好 Codex 桌面端，确认系统为 macOS 14 或更高版本。</li>
-      <li>打开 DMG，把 ReasonGear 拖入「应用程序」。升级前请先退出旧版 ReasonGear。</li>
-      <li>打开 ReasonGear，用 ChatGPT 账户登录。升级后若显示「开启自动切档」，点击即可重新接入。</li>
-      <li>如果 Codex 正在运行，ReasonGear 会等任务结束后自动重启它一次。菜单栏出现对勾后，照常在 Codex 里提问即可。</li>
-    </ol>
-    <p class="note">试用版采用本地签名，尚未获得 Developer ID 签名或 Apple 公证。如果系统阻止打开，请保留系统安全设置。</p>
-  </dialog>
-  <dialog id="privacy" aria-labelledby="privacy-title">
-    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
-    <h2 id="privacy-title">数据与隐私</h2>
-    <p>本页的演示只在浏览器内运行，无需登录，不调用模型。</p>
-    <p>启用后，Codex 与原生服务之间的消息经过本机转发程序。ReasonGear 会把符合条件的本轮纯文字发给 OpenAI 判断是否降档。分类不附加历史、附件或未发送的草稿。如果模型或档位被明确拒绝，最多换一个分类模型再试一次。</p>
-    <p>每次分类都会占用少量账户额度，也可能推迟主模型开始回答。点击「用原档」只能取消本轮降档。若不想提交某条消息进行分类，请在发送前从菜单栏暂停。</p>
-    <p>登录凭据保存在这台 Mac 的钥匙串。应用的本地事件记录包含档位、用量等信息，不写入问题原文或回答。可在菜单栏断开账户。</p>
-  </dialog>
-  <dialog id="verify" aria-labelledby="verify-title">
-    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
-    <h2 id="verify-title">校验安装包</h2>
-    <p>ReasonGear 0.9.1 · Apple 芯片 · 748,032 字节</p>
-    <p>在「终端」中输入 <code>shasum -a 256 </code>，补一个空格，将下载的 DMG 拖入窗口，按回车。对照下面的 SHA-256 值。</p>
-    <code id="digest">e6e80f6a072b5bfc4a6742b005f6be51ed66a0201b397432ec6ddd5ab3bc7db7</code>
-    <button id="copy" class="secondary" aria-live="polite">复制校验值</button>
-  </dialog>
-  <dialog id="demo" aria-labelledby="demo-title">
-    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
-    <h2 id="demo-title">试试自动切档</h2>
-    <p class="demo-note">本地演示 · 不调用模型</p>
-    <div class="example">
-      <div class="bar">Codex <span id="effort">Ultra</span></div>
-      <div class="question">JavaScript 的 map 是干嘛的？</div>
-      <div class="toast"><span class="clock" id="timer">3</span><strong id="change">本次降档</strong><button id="keep">用原档</button></div>
+      <p class="meta"><span>Mac 版 1.0.0</span><span>通过 Apple 公证后开放下载</span></p>
+    </main>
+    <footer>
+      <button class="coffee" data-open="support" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h14v4.6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h1.7a3 3 0 0 1 0 6h-2M7 6c1.4-1.8-1.4-2.2 0-4m5 4c1.4-1.8-1.4-2.2 0-4"/>
+        </svg>
+        请作者喝杯咖啡
+      </button>
+    </footer>
+  </div>
+
+  <dialog id="support" aria-labelledby="support-title" aria-describedby="support-hint">
+    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
+    <h2 id="support-title">请作者喝杯咖啡</h2>
+    <p id="support-hint" class="caption">用微信扫一扫，感谢你的支持。</p>
+    <div class="qr">
+      <img src="./coffee.jpg" width="828" height="1124" alt="作者的微信赞赏码">
     </div>
-    <p id="status" aria-live="polite">3 秒内点「用原档」，可取消本轮降档。</p>
-    <button class="primary" id="play">再试一次</button>
+    <a href="./coffee.jpg" download="ReasonGear-微信赞赏码.jpg" target="_blank" rel="noopener" class="save-code">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+      </svg>
+      <span>保存赞赏码</span>
+    </a>
+  </dialog>
+
+  <dialog id="install" aria-labelledby="install-title">
+    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
+    <h2 id="install-title">安装指南</h2>
+    <p class="caption">适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，需安装 Codex 桌面端。</p>
+    <ol>
+      <li><h3>拖入「应用程序」</h3><p>打开下载的 DMG，将 ReasonGear 拖入「应用程序」。如果正在升级，请先退出旧版。</p></li>
+      <li><h3>使用 ChatGPT 登录</h3><p>打开 ReasonGear，在浏览器中完成授权。如果已经登录，点「开启自动切档」即可。</p></li>
+      <li><h3>回到 Codex</h3><p>ReasonGear 会等任务结束，再重启 Codex 一次。菜单栏图标出现对勾后，照常提问就好。</p></li>
+    </ol>
+  </dialog>
+
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
+    <h2 id="privacy-title">数据与隐私</h2>
+    <h3>哪些内容会用于判断？</h3>
+    <p>启用后，Codex 与原生服务之间的消息经过本机转发程序。ReasonGear 只把符合条件的本轮纯文本发给 OpenAI 判断是否降档，不附带对话历史、附件或未发送的草稿。</p>
+    <h3>会消耗额度吗？</h3>
+    <p>每次判断都会使用少量账户额度，也可能让回答稍晚开始。模型或档位被明确拒绝时，最多换一个模型重试一次。点「用原档」只取消降档。如需跳过判断，请在发送前从菜单栏暂停。</p>
+    <h3>本机会保留什么？</h3>
+    <p>登录凭据存放在 macOS 钥匙串，可从菜单栏断开账户。运行日志会记录模型、档位、用量和耗时等信息，不保存提问或回答原文。</p>
+    <p class="fine">ReasonGear 是独立开发的工具，与 OpenAI 无隶属关系。网页演示仅在浏览器内运行。</p>
+  </dialog>
+
+  <dialog id="demo" aria-labelledby="demo-title">
+    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
+    <h2 id="demo-title">试试自动切档</h2>
+    <p class="caption">网页演示，不消耗额度。</p>
+    <div class="window">
+      <div class="toolbar">
+        <i aria-hidden="true"></i>Codex
+        <span id="effort">Ultra</span>
+      </div>
+      <div class="conversation">
+        <p class="question">把「明天见」翻译成英文</p>
+        <div class="answer" id="answer">See you tomorrow.</div>
+        <div class="toast">
+          <span id="ring">
+            <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" pathLength="1"/></svg>
+            <span id="timer">3</span>
+          </span>
+          <strong id="change">本次降档</strong>
+          <button id="keep">用原档</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-footer">
+      <p id="status" role="status"></p>
+      <button id="play">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 8A7.5 7.5 0 1 1 3 13M2 3v5.4h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        再试一次
+      </button>
+    </div>
   </dialog>
 </body>
 </html>
