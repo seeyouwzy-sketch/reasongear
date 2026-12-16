@@ -1,4 +1,26 @@
 const element = id => document.getElementById(id)
+// The initial link contains both architectures, even if JS is blocked or slow.
+// A Mac user-agent string can say "Intel" on Apple silicon.
+async function selectMacDownload() {
+  const link = element('download')
+  try {
+    const ua = navigator.userAgentData
+    if (ua?.platform !== 'macOS' || ua.mobile || !ua.getHighEntropyValues) return
+    const { architecture, bitness } = await ua.getHighEntropyValues(['architecture', 'bitness'])
+    if (bitness && bitness !== '64') return
+    const arm = architecture === 'arm' || architecture === 'arm64'
+    if (!arm && architecture !== 'x86' && architecture !== 'x86_64') return
+    const file = arm ? link.dataset.arm : link.dataset.intel
+    if (!file) return
+    link.href = './' + file
+    link.download = file
+    element('chip').textContent = arm ? 'Apple 芯片' : 'Intel 芯片'
+  } catch {
+    // Browsers may withhold architecture hints. Keep the universal package.
+  }
+}
+selectMacDownload()
+
 const demo = element('demo')
 const ring = element('ring')
 // File previews open a local image directly in some browsers.
