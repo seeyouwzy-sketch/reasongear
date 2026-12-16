@@ -142,12 +142,12 @@ li{counter-increment:step;padding-left:40px;position:relative}
 li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;background:#e7f2fa;width:27px;line-height:27px;font-weight:600;font-size:14px;text-align:center;border-radius:50%}
 #demo{width:min(524px,calc(100% - 30px))}
 .window{margin:26px auto 22px;border:1px solid #dce5ec;border-radius:17px;overflow:hidden;background:linear-gradient(#fff,#f4f9fd)}
-.toolbar{display:flex;align-items:center;padding:14px 19px;border-bottom:1px solid #e7eff4;gap:10px;font-size:14px;font-weight:600}
+.toolbar{display:flex;align-items:center;padding:13px 19px;border-bottom:1px solid #e7eff4;gap:10px;font-size:14px;line-height:20px;font-weight:600}
 .toolbar i{height:8px;width:8px;border-radius:50%;background:#70bcd8;box-shadow:0 0 0 3px #e8f4fc}
 #effort{margin-left:auto;font-weight:500;color:var(--muted)}
 .conversation{display:flex;flex-direction:column;align-items:center;padding:25px 20px}
 .question{align-self:end;padding:9px 15px;background:#e6eff8;color:#133450;font-size:15px;border-radius:19px 19px 4px 19px}
-.response{align-self:start;line-height:24px;min-height:24px;margin:22px 0 28px}
+.response{align-self:stretch;display:flex;align-items:center;line-height:24px;min-height:24px;margin:22px 0 28px}
 #answer,#thinking{display:none}
 #demo[data-phase="thinking"] #thinking{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:15px}
 .dots{display:inline-flex;gap:4px;align-items:center}
@@ -157,9 +157,10 @@ li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;
 @keyframes pulse{0%,60%,100%{opacity:.32;transform:translateY(1px)}30%{opacity:1;transform:translateY(-2px)}}
 #demo:is([data-phase="light"],[data-phase="done"],[data-phase="keep"]) #answer{display:block;animation:reveal .18s ease-out}
 @keyframes reveal{from{opacity:0;transform:translateY(3px)}}
-.toast{background:#fff;box-shadow:0 6px 21px #10375b12,0 1px 2px #19405a08;border:1px solid #cce0ec;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;height:58px}
+.toast{background:#fff;box-shadow:0 6px 21px #10375b12,0 1px 2px #19405a08;border:1px solid #cce0ec;border-radius:18px;display:grid;grid-template-columns:29px 1fr 70px;align-items:center;gap:10px;padding:9px 12px;width:min(214px,100%);height:58px}
 .toast strong{font-weight:600;font-size:15px}
-#keep{border-radius:11px;background:#e3f3fd;color:#006690;padding:9px 14px;font-weight:600;font-size:14px;margin-left:9px}
+#keep{border-radius:11px;background:#e3f3fd;color:#006690;height:38px;font-weight:600;font-size:14px}
+#result{color:#08745c;background:#eaf7f2;border-radius:16px;line-height:30px;text-align:center;font-size:14px;font-weight:600}
 #keep:hover{background:#d6efff}
 #ring{position:relative;width:29px;height:29px;line-height:29px;text-align:center;color:#078366;font-weight:600;font-size:14px}
 #ring svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:currentColor;stroke-width:2px;stroke-dasharray:1}
@@ -214,7 +215,6 @@ li:before{content:counter(step);position:absolute;left:0;top:-1px;color:#124569;
   .button{font-size:15px;padding:0 16px}
   .summary{font-size:3.85vw}
   .toast{gap:6px;padding:8px}
-  #keep{margin-left:0}
   dialog{padding:26px 16px 20px}
 }
 @media(min-width:551px) and (max-height:790px){

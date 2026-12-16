@@ -26,13 +26,15 @@ function showResult(phase) {
   element('timer').textContent = '✓'
   element('effort').textContent = light ? '轻度' : 'Ultra'
   const copy = {
-    light: ['已降至轻度', '这条消息用轻度推理回答。'],
-    thinking: ['已保留 Ultra', '本次使用原档回答。'],
-    keep: ['已保留 Ultra', '再试一次，等倒计时结束就能体验轻度。'],
-    done: ['已恢复 Ultra', '回答结束，下一条消息仍从 Ultra 开始。']
+    light: ['已降至', '这条消息用轻度推理回答。'],
+    thinking: ['已保留', '本次使用原档回答。'],
+    keep: ['已保留', '再试一次，等倒计时结束就能体验轻度。'],
+    done: ['已恢复', '回答结束，下一条消息仍从 Ultra 开始。']
   }
   const [title, message] = copy[phase]
   element('change').textContent = title
+  element('result').textContent = element('effort').textContent
+  element('result').hidden = false
   element('status').textContent = message
   if (light) timer = setTimeout(() => showResult('done'), 1700)
   if (phase === 'thinking') timer = setTimeout(() => showResult('keep'), ultraThinkingMs)
@@ -43,6 +45,7 @@ function start() {
   demo.dataset.phase = 'waiting'
   element('effort').textContent = 'Ultra'
   element('change').textContent = '本次降档'
+  element('result').hidden = true
   element('keep').hidden = false
   element('play').disabled = true
   element('status').textContent = '3 秒内点「用原档」可取消本次降档。'
