@@ -15,27 +15,27 @@
 <h1>聊项目时插问 3 次，<br>一共能少用多少 Token？</h1>
 <p class="desc">从一段约 21 万 Token 的真实编程对话出发，每组开两个副本，分别用原生 Codex 和开启 TokenX 的 Codex 各问相同的 5 个问题。共完成 3 组、30 轮。</p>
 <div class="figures">
-<div>5 轮总 Token 降幅<b>59.8%</b><small>少用 636,254 个</small></div>
+<div>5 轮总 Token 降幅<b>59.8%</b><small>平均少用 636,077 个</small></div>
 <div>项目追问缓存命中率<b>99.86%</b><small>原生 99.95%</small></div>
-<div>平均每轮多用<b>1.01 秒</b><small>已扣除选择等待，含复核</small></div>
+<div>平均每轮多用<b>1.28 秒</b><small>已扣除选择等待，含复核</small></div>
 </div>
-<p class="note">以上取第 2 组，它的总 Token 降幅在 3 组中最大。我们特意选了适合精简的场景，3 个独立问题都只需一句话回答。日常工作中，依赖前文的任务越多，能精简的机会通常越少。</p>
+<p class="note">统计覆盖全部 3 组，缓存命中率按三次项目追问的输入量加权计算。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖前文的任务越多，能精简的机会通常越少。</p>
 <section><div class="summaryline"><h2>3 组完整结果</h2><a class="secondary" href="tokenx-5-turns.csv" download>下载逐轮 CSV <span aria-hidden="true">↓</span></a></div>
-<p class="intro">第 2 组实测 46.02 秒，扣除 3 次选择等待共 9.06 秒后，估算用时 36.96 秒。与原生的 31.92 秒相比，5 轮平均每轮多用 1.01 秒。</p>
+<p class="intro">5 轮平均实测 47.51 秒，扣除平均 9.06 秒的选择等待后，估算用时 38.45 秒。相比原生的 32.07 秒，平均每轮多用 1.28 秒。</p>
 <div class="scroll"><table aria-label="全部三组累计用量和答完时间"><thead><tr><th scope="col">组别</th><th scope="col">原生 Token</th><th scope="col">开启后 Token</th><th scope="col">降幅</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th><th scope="col">每轮多用</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生 Token">1,063,829</td><td data-col="开启后 Token">427,836</td><td data-col="降幅">59.783%</td><td data-col="原生用时">31.63 秒</td><td data-col="扣除等待后">39.48 秒</td><td data-col="每轮多用">1.57 秒</td></tr>
-<tr class="chosen"><th scope="row">第 2 组<span class="winner">首页展示</span></th><td data-col="原生 Token">1,064,061</td><td data-col="开启后 Token">427,807</td><td data-col="降幅">59.795%</td><td data-col="原生用时">31.92 秒</td><td data-col="扣除等待后">36.96 秒</td><td data-col="每轮多用">1.01 秒</td></tr>
+<tr><th scope="row">第 2 组</th><td data-col="原生 Token">1,064,061</td><td data-col="开启后 Token">427,807</td><td data-col="降幅">59.795%</td><td data-col="原生用时">31.92 秒</td><td data-col="扣除等待后">36.96 秒</td><td data-col="每轮多用">1.01 秒</td></tr>
 <tr><th scope="row">第 3 组</th><td data-col="原生 Token">1,063,902</td><td data-col="开启后 Token">427,918</td><td data-col="降幅">59.778%</td><td data-col="原生用时">32.66 秒</td><td data-col="扣除等待后">38.91 秒</td><td data-col="每轮多用">1.25 秒</td></tr>
 </tbody></table></div>
 <p class="note">第 1、3 组先开启 TokenX，第 2 组先跑原生。同组两份会话依次进行。从发送问题计时至回答完成，表中开启后的用时仅扣除实测选择等待，保留在线复核。立即确认的用时为估算值。各轮独立计时后相加，显示值经过四舍五入。</p></section>
 <section><h2>每个问题各用了多少？</h2>
 <p class="intro">第 1 轮回顾项目。中间问 3 个编程概念，TokenX 都选择了精简。第 5 轮回到项目，恢复原来的推理档位和上下文。</p>
-<details><summary>第 1 组　·　少用 635,993 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">TokenX 处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="TokenX 处理">原档</td><td data-col="原生总量">211,469</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.59 秒</td><td data-col="扣除等待后">19.82 秒</td></tr>
+<details open><summary>第 1 组　·　少用 635,993 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">TokenX 处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="TokenX 处理">原档</td><td data-col="原生总量">211,469</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.59 秒</td><td data-col="扣除等待后">19.82 秒</td></tr>
 <tr><th scope="row">2　Python 的 set 原理</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">212,986</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.98 秒</td><td data-col="扣除等待后">5.33 秒</td></tr>
 <tr><th scope="row">3　list 和 tuple 的区别</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">213,045</td><td data-col="开启后总量">800</td><td data-col="其中复核">637</td><td data-col="原生用时">2.74 秒</td><td data-col="扣除等待后">5.16 秒</td></tr>
 <tr><th scope="row">4　二分查找</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">213,106</td><td data-col="开启后总量">853</td><td data-col="其中复核">697</td><td data-col="原生用时">3.59 秒</td><td data-col="扣除等待后">4.79 秒</td></tr>
 <tr><th scope="row">5　回到项目，追问命令与返回值</th><td data-col="TokenX 处理">原档</td><td data-col="原生总量">213,223</td><td data-col="开启后总量">212,975</td><td data-col="其中复核">725</td><td data-col="原生用时">3.73 秒</td><td data-col="扣除等待后">4.38 秒</td></tr>
 </tbody></table></div>
-<p class="note">开启后，5 次复核共用 3,151 个 Token，耗时 7.78 秒。3 次等待选择合计 9.05 秒。含等待实测共 48.53 秒，扣除等待后为 39.48 秒。</p></details><details open><summary>第 2 组　·　少用 636,254 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">TokenX 处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="TokenX 处理">原档</td><td data-col="原生总量">211,470</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.28 秒</td><td data-col="扣除等待后">17.22 秒</td></tr>
+<p class="note">开启后，5 次复核共用 3,151 个 Token，耗时 7.78 秒。3 次等待选择合计 9.05 秒。含等待实测共 48.53 秒，扣除等待后为 39.48 秒。</p></details><details><summary>第 2 组　·　少用 636,254 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">TokenX 处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="TokenX 处理">原档</td><td data-col="原生总量">211,470</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.28 秒</td><td data-col="扣除等待后">17.22 秒</td></tr>
 <tr><th scope="row">2　Python 的 set 原理</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">213,040</td><td data-col="开启后总量">734</td><td data-col="其中复核">570</td><td data-col="原生用时">4.86 秒</td><td data-col="扣除等待后">5.28 秒</td></tr>
 <tr><th scope="row">3　list 和 tuple 的区别</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">213,100</td><td data-col="开启后总量">800</td><td data-col="其中复核">639</td><td data-col="原生用时">3.08 秒</td><td data-col="扣除等待后">5.52 秒</td></tr>
 <tr><th scope="row">4　二分查找</th><td data-col="TokenX 处理">精简</td><td data-col="原生总量">213,178</td><td data-col="开启后总量">844</td><td data-col="其中复核">695</td><td data-col="原生用时">3.83 秒</td><td data-col="扣除等待后">4.70 秒</td></tr>
@@ -52,13 +52,13 @@
 <section><h2>接着聊项目，前文还在。</h2>
 <p class="intro">3 组中，两边都说对了之前调试时输入的命令和拒绝操作后的返回值。第 5 轮开启 TokenX 后，约 21 万个输入 Token 仍然命中缓存。</p>
 <div class="scroll"><table aria-label="第五轮主请求输入缓存对照"><thead><tr><th scope="col">组别</th><th scope="col">原生命中率</th><th scope="col">开启后命中率</th><th scope="col">原生命中 / 输入</th><th scope="col">开启后命中 / 输入</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,061 / 213,160</td><td data-col="开启后命中 / 输入">211,915 / 212,207</td></tr>
-<tr class="chosen"><th scope="row">第 2 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,116 / 213,232</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
+<tr><th scope="row">第 2 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,116 / 213,232</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
 <tr><th scope="row">第 3 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,081 / 213,188</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
 </tbody></table></div>
 <p class="note">这里仅比较第 5 轮主请求。命中率等于缓存输入除以该次全部输入。会话内容、时间间隔和服务端状态都会影响命中率。</p>
 </section>
 <section><h2>少用的 Token 来自哪里？</h2>
-<p class="intro">主要来自 3 次插问省去的重复上下文。以第 2 组为例，只看这 3 次插问，含复核的总量从 639,318 降到 2,378。首页的 59.8% 还计入了前后两次项目问答。</p>
+<p class="intro">主要来自 3 次插问省去的重复上下文。以第 1 组为例，只看这 3 次插问，含复核的总量从 639,137 降到 2,385。首页的 59.8% 还计入了前后两次项目问答。</p>
 <div class="scroll"><table aria-label="按缓存和输出拆分"><thead><tr><th scope="col">组别</th><th scope="col">模式</th><th scope="col">未缓存输入</th><th scope="col">已缓存输入</th><th scope="col">输出</th><th scope="col">总 Token</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="模式">原生 Codex</td><td data-col="未缓存输入">213,172</td><td data-col="已缓存输入">850,423</td><td data-col="输出">234</td><td data-col="总 Token">1,063,829</td></tr>
 <tr><th scope="row">第 1 组</th><td data-col="模式">开启 TokenX</td><td data-col="未缓存输入">206,096</td><td data-col="已缓存输入">221,387</td><td data-col="输出">353</td><td data-col="总 Token">427,836</td></tr>
 <tr><th scope="row">第 2 组</th><td data-col="模式">原生 Codex</td><td data-col="未缓存输入">206,332</td><td data-col="已缓存输入">857,445</td><td data-col="输出">284</td><td data-col="总 Token">1,064,061</td></tr>
@@ -67,7 +67,7 @@
 <tr><th scope="row">第 3 组</th><td data-col="模式">开启 TokenX</td><td data-col="未缓存输入">208,640</td><td data-col="已缓存输入">218,827</td><td data-col="输出">451</td><td data-col="总 Token">427,918</td></tr>
 </tbody></table></div>
 <p class="note">总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。不同类型的 Token 对额度的影响可能不同，这次没有直接测量账号扣减。</p>
-<p class="note">两个副本的起始缓存有差异。第 2 组首轮原生命中 6,912 个，开启后命中 14,848 个。只看后 4 轮，计入复核的未缓存输入反而从 1,811 增至 3,143。不能把总 Token 降幅直接当作额度降幅。</p>
+<p class="note">两个副本的起始缓存有差异。第 1 组首轮原生命中 0 个，开启后命中 9,472 个。只看后 4 轮，计入复核的未缓存输入反而从 1,739 增至 3,155。不能把总 Token 降幅直接当作额度降幅。</p>
 </section>
 <section class="method"><h2>测试方法</h2>
 <p><b>运行环境</b>使用 Mac 桌面端自带的 Codex 后台和真实在线模型。原生组直连，实验组使用 TokenX for CodeX 1.1.0（59）。两边均从 GPT-6.3 Astra 极高档开始。</p>

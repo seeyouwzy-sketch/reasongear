@@ -50,19 +50,19 @@
 </div></section>
 <div id="data"></div>
 <section id="report" class="wrap block" aria-labelledby="result-title">
-<div class="proof-head"><div class="label">02 <span>/</span> 长会话实测</div><small>3 组对照中，总 Token 降幅最大的一组</small></div>
+<div class="proof-head"><div class="label">02 <span>/</span> 长会话实测</div><small>3 组实测平均值 · 每组 5 轮</small></div>
 <h2 id="result-title">同样聊 5 轮，<span>少用 <em>59.8%</em> 的 Token。</span></h2>
 <p class="desc">从同一段约 21 万 Token 的对话出发，先聊调试，穿插 3 个编程小问题，再回到项目。</p>
 <div class="split-proof">
 <div role="group" aria-label="5 轮总 Token 对比">
-<div class="proof-bar"><div><span>原生 Codex</span><b>1,064,061</b></div><span class="bar" aria-hidden="true"><i style="width:100.0000%"></i></span></div>
-<div class="proof-bar"><div><span>开启 TokenX</span><b>427,807</b></div><span class="bar" aria-hidden="true"><i style="width:40.2051%"></i></span></div>
+<div class="proof-bar"><div><span>原生 Codex</span><b>1,063,931</b></div><span class="bar" aria-hidden="true"><i style="width:100.0000%"></i></span></div>
+<div class="proof-bar"><div><span>开启 TokenX</span><b>427,854</b></div><span class="bar" aria-hidden="true"><i style="width:40.2145%"></i></span></div>
 </div>
 <div class="recall"><h3>回到项目时的输入缓存命中率</h3>
 <strong>99.86<span>%</span></strong>
 <p>原生为 99.95%。插问后，Codex 还记得之前的调试命令和返回值。</p></div>
 </div>
-<div class="proof-foot"><p><b>5 轮共少用 636,254 个 Token。</b> 总量包含缓存输入和在线复核，无法直接换算成额度。<br>扣除选择等待后，平均每轮多用约 1 秒，已计入在线复核。</p>
+<div class="proof-foot"><p><b>5 轮平均少用 636,077 个 Token。</b> 总量包含缓存输入和在线复核，无法直接换算成额度。<br>扣除选择等待后，平均每轮多用约 1.3 秒，已计入在线复核。</p>
 <a href="report.html">查看 3 组实测报告 <span aria-hidden="true">↗</span></a></div>
 </section>
 <section class="wrap block faq" id="faq"><div><div class="label">03 <span>/</span> 使用之前</div><h2>常见问题</h2></div>
