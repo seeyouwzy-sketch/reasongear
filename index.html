@@ -3,90 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e0b">
-<title>TokenX for CodeX — 随口一问，少带上下文</title>
-<meta name="description" content="在 Codex 长对话中，临时降低独立问题的推理档位，减少本轮输入。回到项目，前文还在。可随时保留原档。">
+<meta name="theme-color" content="#080d0c">
+<title>EcoX — Eco Mode for Codex</title>
+<meta name="description" content="EcoX 为 Codex 加入 Eco 模式。简单问题少带上下文，少用 Token。复杂问题自动恢复原来的推理程度和完整上下文。">
 <link rel="icon" href="x.svg">
-<link rel="stylesheet" href="terminal.css?v=001b">
-<script defer src="field.js?v=001b"></script><script defer src="app.js?v=001b"></script>
+<link rel="stylesheet" href="eco.css">
+<script defer src="dial.js"></script><script defer src="app.js?v=ecox60"></script>
 </head>
-<body id="top"><header><div class="wrap nav"><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> TokenX <small>for CodeX</small></a>
-<nav id="nav"><a href="#demo">交互演示</a><a href="#report">实测数据</a><a href="#faq">常见问题</a><button data-pop="guide">安装指南 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></nav>
+<body id="top">
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="wordmark">Eco<span>X</span></span><small>Eco Mode for Codex</small></a><nav id="nav"><a href="#demo">体验 Eco</a><a href="#report">实测收益</a><a href="#faq">常见问题</a><button data-pop="guide">安装指南 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></nav>
 <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
-</div></header><main><section class="mast wrap">
-<div class="lead"><div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> V1.1.0</div>
-<h1>随口一问，<br><em>少带上下文</em><u></u></h1>
-<p>在 Codex 里临时降档，少用 Token。<br>是否精简由你定。接着聊项目，前文还在。</p>
-<div class="actions"><a class="cta" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg> 体验一次精简</a></div><div class="meta">macOS 14+ · 通用版 · 已签名，未经 Apple 公证</div></div>
-<div class="art"><div class="field" aria-hidden="true"><div class="grid"></div><canvas id="field"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div><button class="motion" aria-label="暂停字符动效" title="暂停字符动效">Ⅱ</button></div></section>
-<div class="wrap rail"><span>01 <b>/</b> 临时插问</span><span class="track"></span><span>02 <b>/</b> 轻量回答</span><span class="track"></span><span>03 <b>/</b> 继续项目</span><a href="#demo" aria-label="向下看交互演示">↓</a></div>
-<div id="try"></div>
-<section id="demo" class="block wrap">
-<div class="label">01 <span>/</span> 交互演示</div>
-<div class="duo">
-<div class="explain">
-<h2>聊着项目，<br>顺便问一句。</h2>
-<p>独立问题可以少带历史。需要项目细节时，继续用原档和完整上下文。不用专门为小问题另开对话。</p>
-<div class="choices">
-<button data-case="quick" aria-pressed="true"><b>01</b>问个独立问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-<button data-case="next" aria-pressed="false"><b>02</b>接着改项目<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-</div>
-</div>
-<div class="demo-window">
-<div class="tbar"><span><i></i><i></i><i></i></span>Codex　/　登录页设计<span>网页模拟</span></div>
-<div class="sample">
-<div class="context"><span>前文</span>登录页用深色背景，主按钮用薄荷绿。</div>
-<div class="question" id="ask">CSS 的 gap 是干什么的？</div>
-<div class="decision"><span class="prompt">&gt;_</span><div><strong id="what">建议精简这一次</strong><p id="why">轻度推理 · 只带当前问题</p></div><button id="keep">保持原样</button></div>
-<div id="answer" aria-live="polite">点「模拟发送」开始 3 秒倒计时，看看你能做哪些选择。</div>
-<div class="control"><span id="level">原档 Ultra</span><button id="run">模拟发送 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-</div></div></div>
-<div class="aside-note">网页演示不会发送请求。首次精简由你确认开启，之后可在 3 秒内选择「保持原样」。</div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap mast">
+    <div class="lead">
+      <div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> v1.1.0</div>
+      <h1 id="headline"><span>给你的 Codex</span><br><span>加个 <em>Eco 模式</em><u></u></span></h1>
+      <p><span><b>简单问题：</b>少带上下文，少用 Token。</span><span><b>复杂问题：</b>自动恢复推理程度和完整上下文。</span></p>
+      <div class="actions"><a class="cta" href="EcoX-1.1.0-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg> 体验 Eco 模式</a></div>
+      <div class="meta">macOS 14+ · 通用版 · 已签名，未经 Apple 公证</div>
+    </div>
+    <div class="instrument" data-mode="eco">
+      <div class="gauge" aria-hidden="true">
+        <canvas id="dial" width="1320" height="1100"></canvas>
+      </div>
+      <div class="selector" role="group" aria-label="切换场景预览">
+        <button data-pick="eco" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 14a4 4 0 0 1-4 4H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM8 9.5h.1m3.4 0h.1m3.4 0h.1"/></svg>独立问题</button>
+        <button data-pick="normal" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 8V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8h20"/></svg>项目追问</button>
+      </div>
+      <span class="sr" id="readout" role="status">Eco 模式，轻度推理，只带当前问题</span>
+    </div>
+  </div>
 </section>
-<section class="tools"><div class="wrap toolrow">
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3v6m7 6v6M3 12h11m4 0h3M16 9v6"/></svg><h3>降到哪一档，由你定</h3><p>默认降至最低可用档。也可以只降一级，或指定目标档位。</p></div>
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v6H5zM5 14h14v7H5zM9 6h3m-3 11h5"/></svg><h3>保留多少前文，自己选</h3><p>只留当前问题，或多带最近 1 轮、3 轮问答。项目说明也能单独保留。</p></div>
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg><h3>每次改了什么，随时查</h3><p>打开「精简记录」，按会话和问题核对实际档位、用量与耗时。</p></div>
-</div></section>
+<div id="try"></div>
+<section id="demo" class="block wrap" aria-labelledby="demo-title">
+  <div class="label">01 <span>/</span> 体验 Eco</div>
+  <h2 id="demo-title"><span>简单问题用 <em>Eco</em>，</span><span>回到项目，<em class="restore">恢复原设置</em>。</span></h2>
+  <div class="demo-window" id="scenario" data-stage="ready">
+    <div class="tbar"><span><i></i><i></i><i></i></span>Codex　/　商城首页<span>网页模拟</span></div>
+    <div class="stage">
+      <div class="thread">
+        <div class="brief">
+          <svg class="landscape" viewBox="0 0 144 60" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dawn" x1="0" x2="0" y2="1"><stop stop-color="#146367"/><stop offset=".7" stop-color="#f6d197"/><stop offset="1" stop-color="#ffab79"/></linearGradient>
+              <linearGradient id="lake" x1="0" x2="0" y2="1"><stop stop-color="#9ed3bd"/><stop offset="1" stop-color="#237475"/></linearGradient>
+            </defs>
+            <path fill="url(#dawn)" d="M0 0h144v60H0z"/>
+            <circle cx="87" cy="25" r="10" fill="#ffeab6"/>
+            <path fill="#618984" d="m0 16 17 6 10-4 10 4 14-5 20 14 9-3 8 6 17-10 8 1 17-13 14 6v31H0Z"/>
+            <path fill="#2e6667" d="M0 12 15 7l25 20 10-1 18 9 24 2 11-6 7 1 22-14 12-5v38H0Z"/>
+            <path fill="url(#lake)" d="M0 37h144v23H0z"/>
+            <path stroke="#ffe7a6" d="M77 38h18m-15 2h11m-6 2h10m-18 2h12m-5 2h9m-10 3h5"/>
+            <path fill="#103f41" d="m0 15 13 8 14 1 16 11 18 5H0Zm144 4-22 8-9 8-18 6h49z"/>
+            <path fill="#09282c" d="m0 36 18 8 15 2 30 14H0zm144-9-19 16-29 12-16 5h64Z"/>
+            <path fill="#081c21" d="M4 47 10 24l7 23h-5v7H9v-7Zm15 6 4-17 5 17zm105 1 6-26 6 26zm11-6 5-32 6 32z"/>
+          </svg>
+          <div><span id="brief-state">首页横幅要求</span><p><b>1440 × 600</b>，不超过 <b>300 KB</b></p></div>
+        </div>
+        <div class="exchange">
+          <div class="user-line" id="ask">网页里的照片，用 WebP 还是 PNG？</div>
+          <div class="reply" id="answer" hidden>推荐 <b>WebP</b>，照片文件通常更小。</div>
+          <div id="follow" hidden>
+            <div class="user-line">那我的首页横幅该怎么导出？</div>
+            <div class="reply export">WebP　<span>1440 × 600</span>　<span>≤ 300 KB</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="gear-box">
+        <div class="gear-live" role="status" aria-atomic="true">
+          <div class="gear-title">
+            <svg class="meter" viewBox="0 0 400 200" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lit"><stop stop-color="#228778"/><stop id="glint" offset=".89" stop-color="currentColor"/></linearGradient>
+                <clipPath id="sweep"><path id="sector"/></clipPath>
+                <g id="ticks"></g>
+              </defs>
+              <path d="M12 156 A191 191 0 0 1 388 156 M67 166 A135 135 0 0 1 333 166" stroke="#365447"/>
+              <g id="scale" stroke="#829e90"></g>
+              <use href="#ticks" stroke="#2a433a"/>
+              <use href="#ticks" stroke="url(#lit)" clip-path="url(#sweep)"/>
+              <g id="needle" fill="#f2fff5">
+                <path d="M198 10h4v48h-4zM191 73l9-13 9 13z"/>
+              </g>
+              <g class="stops" text-anchor="middle">
+                <text x="41" y="191">轻度</text><text x="359" y="191">极高</text>
+              </g>
+            </svg>
+            <div class="gear-center">
+              <div class="mode-title"><svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5.5 18C-1 5 14 8 21 3c0 8-1 20-13 16M2 22c3-6 8-8 13-11"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong id="mode">原设置</strong></div>
+              <div class="reading"><strong id="level"><span id="from" class="sr" hidden></span><span id="current">极高</span></strong><span>推理</span></div>
+            </div>
+          </div>
+          <div class="context-note"><span id="phase">正在聊项目</span><span id="why">完整上下文</span></div>
+        </div>
+        <div class="demo-controls">
+          <button id="run">发送这个问题 <span aria-hidden="true">→</span></button>
+          <div id="pending" hidden>
+            <span class="timer"><b id="count">3</b> 秒后启用 Eco</span>
+            <button id="keep">保持原样</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <div id="data"></div>
 <section id="report" class="wrap block" aria-labelledby="result-title">
-<div class="proof-head"><div class="label">02 <span>/</span> 长会话实测</div><small>3 组实测平均值 · 每组 5 轮</small></div>
+<div class="proof-head"><div class="label">02 <span>/</span> Eco 实测</div><small>3 组实测平均值 · 每组 5 轮</small></div>
 <h2 id="result-title">同样聊 5 轮，<span>少用 <em>59.8%</em> 的 Token。</span></h2>
-<p class="desc">从同一段约 21 万 Token 的对话出发，先聊调试，穿插 3 个编程小问题，再回到项目。</p>
+<p class="desc">在一段约 21 万 Token 的长对话里，先聊项目，中间 3 个编程小问题用 Eco 回答，再继续聊项目。</p>
 <div class="split-proof">
 <div role="group" aria-label="5 轮总 Token 对比">
 <div class="proof-bar"><div><span>原生 Codex</span><b>1,063,931</b></div><span class="bar" aria-hidden="true"><i style="width:100.0000%"></i></span></div>
-<div class="proof-bar"><div><span>开启 TokenX</span><b>427,854</b></div><span class="bar" aria-hidden="true"><i style="width:40.2145%"></i></span></div>
+<div class="proof-bar"><div><span>开启 Eco</span><b>427,854</b></div><span class="bar" aria-hidden="true"><i style="width:40.2145%"></i></span></div>
 </div>
-<div class="recall"><h3>回到项目时的输入缓存命中率</h3>
+<div class="recall saving"><h3>预计节省额度</h3>
+<strong>15.9<span>%</span></strong>
+<p>50.96 → 42.87 Credits</p></div>
+<div class="recall"><h3>回到项目时的缓存命中率</h3>
 <strong>99.86<span>%</span></strong>
-<p>原生为 99.95%。插问后，Codex 还记得之前的调试命令和返回值。</p></div>
+<p>原生 99.95%，<small>差距可忽略不计。</small></p></div>
 </div>
-<div class="proof-foot"><p><b>5 轮平均少用 636,077 个 Token。</b> 总量包含缓存输入和在线复核，无法直接换算成额度。<br>扣除选择等待后，平均每轮多用约 1.3 秒，已计入在线复核。</p>
+<div class="proof-foot"><p><b>为什么额度降幅更小？</b> 平均少用的 63.6 万个 Token 里，约 63 万来自缓存。主模型读取缓存只需普通输入 1/20 的额度。<br>按标准费率估算，已计入复核。若双方首轮都按零缓存计算，预计省 12.7%。实际用量以账单为准，订阅月费不变。<br>扣除选择等待后，平均每轮多用约 1.3 秒，已计入在线复核。</p>
 <a href="report.html">查看 3 组实测报告 <span aria-hidden="true">↗</span></a></div>
 </section>
-<section class="wrap block faq" id="faq"><div><div class="label">03 <span>/</span> 使用之前</div><h2>常见问题</h2></div>
+<section class="wrap block faq" id="faq">
+<div><div class="label">使用之前</div><h2>常见问题</h2></div>
 <div>
-<details><summary>精简会删除原来的聊天记录吗？</summary><div class="inside">不会。精简只影响这一次给模型的输入，不改写原会话。下一轮如果需要前文，会继续带上历史，包括刚才的插问和回答。</div></details>
-<details><summary>哪些问题适合精简？</summary><div class="inside">例如独立的概念解释、简单换算。精简时不调用工具。如果要查实时信息、读文件或依据之前的约定修改代码，请用「保持原样」。判断可能出错，你可以在菜单栏调整或暂停。</div></details>
-<details><summary>会把什么发给 OpenAI？</summary><div class="inside">接入后的请求经过本机转发。需要在线复核时，可能额外发送本轮纯文字、会话名和最近最多三轮文字摘录，不带附件或未发送的草稿。正式回答仍由原来的 Codex 模型完成。<button class="inline" data-pop="privacy">数据与隐私 ↗</button></div></details>
-<details><summary>能关闭自动精简吗？</summary><div class="inside">可以。从菜单栏暂停自动精简，或在「精简设置」中关闭自动接入。若不希望某条消息参与判断，请在发送前暂停。点「保持原样」不会撤销已发生的复核用量。</div></details>
-<details><summary>安装和登录需要什么？</summary><div class="inside">需 macOS 14 或以上、带 Codex 的 ChatGPT 桌面端，以及能完成授权的 ChatGPT 账号。可用性以账号和工作区授权页为准。<button class="inline" data-pop="guide">查看安装指南 ↗</button></div></details>
+<details><summary>Eco 模式会换掉我的模型吗？</summary><div class="inside">回答问题的仍是你在 Codex 里选的模型。Eco 只对当次提问降低推理强度、减少无关上下文。网页演示用的是「只带这一问」，你也可以在设置里保留最近几轮。回到需要前文的任务时，EcoX 会沿用你原来的设置。</div></details>
+<details><summary>什么时候用 Eco，什么时候保持原样？</summary><div class="inside">可以单独回答的概念解释、格式比较等问题适合 Eco。Eco 回答时不调用工具。要查实时资料、读文件或按项目要求改代码时，建议保持原样。遇到误判，在 3 秒倒计时内点「保持原样」即可。</div></details>
+<details><summary>用过 Eco，接着聊还记得前文吗？</summary><div class="inside">原会话不会被改写。后面需要前文时，Codex 仍可使用项目历史，包括中间那次提问和回答。服务端缓存命中率会随输入、时间间隔等因素变化。</div></details>
+<details><summary>能自己设置或暂停 Eco 吗？</summary><div class="inside">可以。打开「Eco 设置」可选择推理档位、保留的问答轮数和项目说明。在菜单栏可以暂停 Eco 模式，或打开「Eco 记录」看每一轮的用量。</div></details>
+<details><summary>哪些内容会发给 OpenAI？</summary><div class="inside">需要在线复核时，可能会额外发送本轮文字、会话名和最近最多三轮的文字摘录，不带附件和未发送的草稿。选择「保持原样」也会计入已经发生的复核用量。若要跳过复核，请在发送前暂停 Eco 模式。<button class="inline" data-pop="privacy">数据与隐私 ↗</button></div></details>
+<details><summary>安装和登录需要什么？</summary><div class="inside">需要 macOS 14 或以上和带 Codex 的 ChatGPT 桌面端。在线复核需要符合条件的 <b>ChatGPT Plus 或 Pro</b> 账号。即使已在使用 Codex，也要单独授权 EcoX 使用套餐额度。能否开通以 OpenAI 对所选账号和工作区的授权结果为准。<br><a href="https://developers.openai.com/siwc/quickstart" target="_blank" rel="noopener noreferrer">OpenAI 授权说明 ↗</a>　<button class="inline" data-pop="guide">查看安装指南 ↗</button></div></details>
 </div></section>
-<section class="get" id="mac"><div class="wrap"><div class="label">MACOS <span>/</span> V1.1.0</div><h2>下次有个小问题，直接问。</h2>
-<a class="cta" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><button class="how" data-pop="guide">安装指南 ↗</button>
-<div class="meta">约 20 MB · Apple 芯片和 Intel 通用 · Developer ID 已签名，未经 Apple 公证</div>
-</div></section>
+
 </main>
-<footer class="wrap"><div><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> TokenX <small>for CodeX</small></a><p>独立开发，与 OpenAI 无隶属关系。</p></div>
-<div class="links"><button data-pop="privacy">数据与隐私</button><button data-pop="guide">下载与校验</button><button data-pop="support">请作者喝杯咖啡 ↗</button></div></footer>
+<footer class="wrap"><div><a class="brand" href="#top"><span class="wordmark">Eco<span>X</span></span><small>Eco Mode for Codex</small></a><p>独立开发，与 OpenAI 无隶属关系。</p></div>
+<div class="links"><button data-pop="privacy">数据与隐私</button><button data-pop="support">请作者喝杯咖啡 ↗</button></div></footer>
 <dialog id="guide" aria-labelledby="install-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="install-title">安装指南</h2>
-<h3>01　安装 Mac 通用版</h3><p>退出旧版，打开 DMG，将 TokenX for CodeX 拖入「应用程序」。安装包已使用 Developer ID 签名，未经 Apple 公证。请核对来源和签名，遇到系统提示可参考 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 官方说明</a>。</p>
-<h3>02　使用 ChatGPT 登录</h3><p>在应用里点「Sign in with ChatGPT」，在默认浏览器完成授权。请确认账号和工作区允许连接。</p>
-<h3>03　照常使用 Codex</h3><p>已打开的 Codex 需要重启一次。默认会等任务结束，菜单栏出现对勾后就可以提问。第一次建议精简时，由你选择是否开启。</p>
-<a class="inline" href="TokenX-for-CodeX-1.1.0-universal.dmg" download>↓ 下载 Mac 版</a>
-<details><summary>安装包 SHA-256</summary><code>b423e912977a17e0bd2b60ff3f6d20ee5b1e1d34099c76891e8b25ac311675d2</code></details>
-<details><summary>登录有问题？</summary><p>可从菜单栏导出登录日志，或下载独立的签名诊断工具（未公证）。授权后会发送固定示例，消耗少量额度。分享日志前请检查内容。</p><a href="TokenX-for-CodeX-Diagnostics-1.1.0.dmg" download>↓ 下载登录诊断工具</a></details></dialog>
-<dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="privacy-title">数据与隐私</h2><h3>本机处理</h3><p>TokenX 在本机接入桌面端请求。登录凭据保存在 macOS 钥匙串，可以从菜单栏断开账户。精简记录保存状态、时间和用量等信息。查看记录时可从本机会话关联问题，分享前请检查内容。</p><h3>在线处理</h3><p>必要时，复核会将本轮文字、会话名和最近最多三轮文字摘录发给 OpenAI。正式回答按当轮设置发送。已发生的在线复核会消耗额度，即便最后保持原样。</p><h3>网页演示</h3><p>只在浏览器中模拟，不连接你的 Codex，不发送演示内容。</p></dialog>
-<dialog id="support" aria-labelledby="support-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="support-title">请作者喝杯咖啡</h2><p>微信扫码，感谢你的支持。</p><img src="coffee.jpg" alt="作者的微信赞赏码" width="236" height="320"><a href="coffee.jpg" download>保存赞赏码 ↓</a></dialog>
+<h3>01　安装 Mac 通用版</h3><p>升级时先退出旧版，登录和设置会保留。打开 DMG，将 EcoX 拖入「应用程序」。安装包已使用 Developer ID 签名，未经 Apple 公证。请核对来源和签名，遇到系统提示可参考 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 官方说明</a>。</p>
+<h3>02　使用 ChatGPT 登录</h3><p>请用符合条件的 ChatGPT Plus 或 Pro 账号。点「Sign in with ChatGPT」，在浏览器核对账号和工作区，授权 EcoX 使用套餐额度进行在线复核。无需 API 密钥。<a href="https://developers.openai.com/siwc/quickstart" target="_blank" rel="noopener noreferrer">OpenAI 授权说明 ↗</a></p>
+<h3>03　照常使用 Codex</h3><p>已打开的 Codex 需要重启一次。默认会等任务结束，菜单栏出现对勾后就可以提问。首次遇到适合独立回答的问题时，选择「开启 Eco 模式」或「这次保持原样」。</p>
+<a class="inline" href="EcoX-1.1.0-universal.dmg" download>↓ 下载 Mac 版</a>
+<details><summary>安装包 SHA-256</summary><code>d7162565314c097f2d8e4510ca5f9d6ca8add5fa6fd7f683e3dd2834c4b19e45</code></details>
+<details><summary>登录有问题？</summary><p>可从菜单栏导出登录日志，或下载独立的签名诊断工具（未公证）。授权后会发送固定示例，消耗少量额度。分享日志前请检查内容。</p><a href="EcoX-Diagnostics-1.1.0.dmg" download>↓ 下载登录诊断工具</a></details></dialog>
+<dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="privacy-title">数据与隐私</h2><h3>本机处理</h3><p>EcoX 在本机接入桌面端请求。登录凭据保存在 macOS 钥匙串，可以从菜单栏断开账户。Eco 记录保存状态、时间和用量等信息。查看记录时可从本机会话关联问题，分享前请检查内容。</p><h3>在线处理</h3><p>必要时，复核会将本轮文字、会话名和最近最多三轮文字摘录发给 OpenAI。正式回答按当轮设置发送。已发生的在线复核会消耗额度，即便最后保持原样。</p><h3>Eco 网页演示</h3><p>只在浏览器中模拟，不连接你的 Codex，不发送演示内容。</p></dialog>
+<dialog id="support" aria-labelledby="support-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="support-title">请作者喝杯咖啡</h2><p>微信扫码，感谢你的支持。</p><img src="coffee.png" alt="作者的微信赞赏码" width="232" height="232"><a href="coffee.png" download>保存赞赏码 ↓</a></dialog>
 </body></html>

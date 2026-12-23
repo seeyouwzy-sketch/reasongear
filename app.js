@@ -17,50 +17,104 @@ for(const dialog of document.querySelectorAll('dialog')){
     if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()
   }
 }
-const send=$('run'),keep=$('keep'),initial=send.innerHTML
-let timer,phase,project=false
-function announce(label,reason,answer,level){
-  $('what').textContent=label
-  $('why').textContent=reason
-  $('answer').textContent=answer
-  $('level').textContent=level
-}
-function reset(next){
-  clearInterval(timer)
-  phase='ready'
-  project=next
-  for(const el of document.querySelectorAll('[data-case]'))el.setAttribute('aria-pressed',String((el.dataset.case==='next')===next))
-  $('ask').textContent=next?'把刚才的登录按钮再调亮一点。':'CSS 的 gap 是干什么的？'
-  keep.hidden=next
-  send.disabled=false
-  send.innerHTML=initial
-  if(next)announce('保持原样','这次需要前面的设计约定。','模拟发送，看看 Codex 是否记得之前选的颜色。','原档 Ultra')
-  else announce('建议精简这一次','轻度推理 · 只带当前问题','点「模拟发送」开始 3 秒倒计时，也可以直接选择「保持原样」。','原档 Ultra')
-}
-function finish(trim){
-  clearInterval(timer)
-  phase='done'
-  send.disabled=false
-  send.textContent='再试一次 ↻'
-  keep.hidden=true
-  const result=project?'保留深色背景，把登录按钮从薄荷绿调亮到 #91FFD5。':'在 Flex 和 Grid 布局中，gap 用来设置子项之间的间距。'
-  announce(trim?'已精简本轮':'已保持原样',trim?'仅本次使用轻度推理，下一轮重新判断。':'沿用原档和完整上下文。',result,trim?'Ultra → 轻度':'原档 Ultra')
-}
-keep.onclick=()=>finish(false)
-send.onclick=()=>{
-  if(phase==='done')return reset(project)
-  if(project)return finish(false)
-  phase='counting'
-  send.disabled=true
-  send.textContent='等待选择…'
-  let left=3
-  function tick(){
-    if(!left)return finish(true)
-    announce(left+' 秒后精简','轻度推理 · 只带当前问题','倒计时结束后自动精简。想保留原档和全部上下文，可以点「保持原样」。','原档 Ultra')
-    left--
+
+// Illustrative conversation only. No prompts or control events leave this page.
+const scene = $('scenario')
+const run = $('run')
+const keep = $('keep')
+// The two marked positions match the examples in the hero. They are not percentages.
+function reasoningMeter() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const point = (angle, radius) => {
+    const rad = angle * Math.PI / 180
+    return [200 + radius * Math.sin(rad), 190 - radius * Math.cos(rad)].map(n=>n.toFixed(2)).join(' ')
   }
-  tick()
-  timer=setInterval(tick,1000)
+  const segment = (angle, inner, outer) => 'M'+point(angle,inner)+'L'+point(angle,outer)
+  const marks = (id, path, width) => {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path')
+    line.setAttribute('d',path)
+    line.setAttribute('stroke-width',width)
+    $(id).append(line)
+  }
+  let bars='', major='', minor=''
+  for (let i=0;i<=96;i++) {
+    const a = -80 + i * 160 / 96
+    if (i%8===0) major+=segment(a,171,186)
+    else minor+=segment(a, i%4 ? 181 : 176,186)
+    if (i%2===0) bars+=segment(a,140,167)
+  }
+  marks('ticks',bars,6.8)
+  marks('scale',major,2)
+  marks('scale',minor,1)
+  const needle=$('needle'), sector=$('sector'), glint=$('glint')
+  const low=-80+160*.292, high=-80+160*.94
+  let angle=high, frame
+  function paint(a) {
+    angle=a
+    glint.setAttribute('offset',.5+.39*Math.sin(a*Math.PI/180))
+    needle.setAttribute('transform','rotate('+a+' 200 190)')
+    sector.setAttribute('d','M200 190L0 190A200 200 0 0 1 '+point(a,200)+'Z')
+  }
+  paint(high)
+  return function turn(eco) {
+    cancelAnimationFrame(frame)
+    const start=angle, stop=eco ? low : high
+    if(reduced.matches || start===stop) return paint(stop)
+    const at=performance.now()
+    function step(now) {
+      const t=Math.min(1,Math.max(0,(now-at)/720))
+      paint(start+(stop-start)*(.5-.5*Math.cos(t*Math.PI)))
+      if(t<1) frame=requestAnimationFrame(step)
+    }
+    frame=requestAnimationFrame(step)
+  }
 }
-for(const btn of document.querySelectorAll('[data-case]'))btn.onclick=()=>reset(btn.dataset.case==='next')
-reset(false)
+const turnDial=reasoningMeter()
+const stages = {
+  ready:   {phase:'正在聊项目', context:'完整上下文', action:'发送这个问题', next:'waiting'},
+  waiting: {phase:'建议开启 Eco', from:'极高', eco:true, context:'只带这一问'},
+  light:   {phase:'简单问题', from:'极高', eco:true, context:'只带这一问', action:'接着问横幅怎么导出', next:'back'},
+  kept:    {phase:'已保持原样', context:'完整上下文', action:'接着问横幅怎么导出', next:'same'},
+  back:    {phase:'回到项目', from:'轻度', context:'恢复完整上下文', action:'再试一次', next:'ready'},
+  same:    {phase:'继续聊项目', context:'完整上下文', action:'再试一次', next:'ready'}
+}
+let countdown
+function showStage(stage) {
+  clearInterval(countdown)
+  const waiting = stage === 'waiting'
+  const project = stage === 'back' || stage === 'same'
+  const {phase, from, eco=false, context, action} = stages[stage]
+  const keepFocus = scene.contains(document.activeElement)
+  scene.dataset.stage = stage
+  $('mode').textContent = eco ? 'ECO' : '原设置'
+  $('phase').textContent = phase
+  $('from').hidden = !from
+  $('from').textContent = from ? from + ' → ' : ''
+  $('current').textContent = eco ? '轻度' : '极高'
+  turnDial(eco)
+  $('why').textContent = context
+  $('answer').hidden = stage === 'ready' || waiting
+  $('follow').hidden = !project
+  $('brief-state').textContent = stage === 'light' ? '本轮未带横幅要求' : stage === 'back' ? '已带回横幅要求' : '首页横幅要求'
+  $('pending').hidden = !waiting
+  run.hidden = waiting
+  if (waiting) {
+    let seconds = 3
+    $('count').textContent = seconds
+    countdown = setInterval(() => {
+      if (--seconds === 0) showStage('light')
+      else $('count').textContent = seconds
+    }, 1000)
+  } else {
+    run.firstChild.nodeValue = action + ' '
+    run.lastElementChild.textContent = project ? '↻' : '→'
+  }
+  if (keepFocus) (waiting ? keep : run).focus({preventScroll:true})
+}
+run.onclick = () => {
+  const stage = stages[scene.dataset.stage].next
+  if (stage) showStage(stage)
+}
+keep.onclick = () => {
+  if (scene.dataset.stage === 'waiting') showStage('kept')
+}
