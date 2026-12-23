@@ -129,7 +129,7 @@ dialog{padding:24px}
 .proof-head{margin-bottom:22px}
 .proof-head small,.proof-foot p{font-size:14px;color:var(--soft)}
 #report h2 em{white-space:nowrap}
-#report .desc{max-width:50em}
+#demo .desc,#report .desc{max-width:50em}
 .split-proof{display:grid;grid-template-columns:1.32fr 1fr 1.12fr;align-items:center;gap:3.6%;margin:36px 0 23px;padding:36px 0 40px;border-block:1px solid #344a3a}
 .proof-bar>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;font-weight:500}
 .proof-bar b{font:500 clamp(21px,2.05vw,32px)/1.2 var(--mono);letter-spacing:-.055em}
@@ -234,7 +234,7 @@ dialog{padding:24px}
 #demo,#report{border-top:1px solid var(--line);padding-block:clamp(44px,5.5vw,85px)}
 
 /* The conversation and its current reasoning level stay in view together. */
-#demo-title{margin-bottom:clamp(23px,2.6vw,40px);text-wrap:balance}
+#demo-title{text-wrap:balance}
 #demo-title span{display:inline-block;white-space:nowrap}
 #scenario{--signal:#74ecf0;--glow:rgba(80,238,228,.08);--inset:clamp(24px,3.1vw,50px)}
 #scenario[data-stage="light"],#scenario[data-stage="waiting"]{--signal:var(--hi);--glow:rgba(160,250,100,.09)}
