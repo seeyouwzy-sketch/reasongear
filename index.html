@@ -3,91 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TokenX for CodeX · 让长对话轻一点</title>
-<meta name="description" content="在 Codex 里临时问个小问题，减少无关上下文。回到项目，接着上次的进度聊。查看 Mac 版演示与真实对照数据。">
-<link rel="icon" href="tokenx.png">
-<link rel="stylesheet" href="style.css?v=59">
-<script defer src="app.js?v=59"></script>
+<meta name="theme-color" content="#080e0b">
+<title>TokenX for CodeX — 随口一问，少带上下文</title>
+<meta name="description" content="在 Codex 长对话中，临时降低独立问题的推理档位，减少本轮输入。回到项目，前文还在。可随时保留原档。">
+<link rel="icon" href="x.svg">
+<link rel="stylesheet" href="terminal.css?v=001b">
+<script defer src="field.js?v=001b"></script><script defer src="app.js?v=001b"></script>
 </head>
-<body>
-<header><a class="logo" href="#top"><img src="tokenx.png" alt="">TokenX <span>for CodeX</span></a>
-<nav><a href="#try">体验</a><a href="#data">实测</a><button data-open="privacy">隐私</button></nav>
-<a class="small" href="#mac">Mac 版 ↗</a></header>
-<main id="top">
-<section class="hero">
-<div class="intro"><div class="eyebrow"><i></i> Codex 的 Mac 菜单栏助手</div>
-<h1>让长对话，<br class="mobile">轻一点。</h1>
-<p>临时问个小问题，少带无关上下文。<br>回到项目，沿着原来的思路继续聊。</p>
-<div class="actions"><a class="primary" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg width="20" height="23" viewBox="0 0 24 27" aria-hidden="true"><path fill="currentColor" d="M17.5 0c.14 1.49-.51 3.05-1.47 4.17-.97 1.16-2.59 2.03-4.07 1.91-.2-1.43.53-3.03 1.52-4.05C14.53.91 16.25.12 17.5 0ZM22.97 19.37c-.42 1.03-.62 1.5-1.15 2.42-1.15 2-2.77 4.47-4.79 4.5-1.84.03-2.32-1.24-4.79-1.23-2.46.01-3.01 1.26-4.85 1.23-2.02-.03-3.55-2.25-4.7-4.24C-.53 16.41-.88 9.8 3.45 7.24c2.17-1.28 4.49-1.29 6.99-.29 1.25.5 1.65.49 2.94-.01 1.73-.68 5.78-1.97 8.82 1.69-3.79 2.27-3.67 8.28.77 10.74Z"/></svg>下载 Mac 版</a><a href="#try">体验精简 ↓</a></div><small>1.1.0 · macOS 14+ · 已签名，未经 Apple 公证</small>
-</div></section>
-<section id="try" class="demo">
-<div class="bar"><b><i></i><i></i><i></i></b> 项目对话 <span>交互演示</span></div>
-<div class="chat">
-<div class="previous">刚刚讨论了登录页的布局和按钮样式。</div>
-<div id="question"></div>
-<div class="notice"><img src="tokenx.png" alt=""><div><strong id="decision"></strong><p id="reason"></p></div><button id="keep">保持原样</button></div>
-<p id="answer" aria-live="polite"></p></div>
-<div class="switch"><button aria-pressed="true">临时问一句</button><button aria-pressed="false">继续聊项目</button></div>
-</section>
-<section class="copy"><h2>这一次怎么答，你说了算。</h2>
-<p>遇到独立的小问题，TokenX 会建议降低推理档位，减少这一轮携带的内容。倒计时结束前，点「保持原样」就能保留原档和完整上下文。需要前文的追问会沿用原来的设置。</p>
-<small>上方为静态交互演示，省略倒计时，不发送消息，不消耗额度。</small></section>
-<section id="data"><div class="wrap">
-<div class="eyebrow">实测记录　/　长会话对照</div>
-<h2>插问 8 次，少用了多少 Token？</h2>
-<p>同一个长会话分成两份，按相同顺序各问 17 题。其中 8 道独立问题全部精简，9 道项目问题全部沿用原档。</p>
-<div class="numbers">
-<div><strong>99.73<em>%</em></strong><h3>独立问题的总 Token 降幅</h3><p>8 题合计，从 1,655,288 降到 4,490，已计入判断和回答用量。</p></div>
-<div><strong>9<em> / 9</em></strong><h3>项目问题保留原档</h3><p>8 次判断需要保留，1 次判断超时后自动沿用原设置。</p></div>
+<body id="top"><header><div class="wrap nav"><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> TokenX <small>for CodeX</small></a>
+<nav id="nav"><a href="#demo">交互演示</a><a href="#report">实测数据</a><a href="#faq">常见问题</a><button data-pop="guide">安装指南 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button></nav>
+<button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header><main><section class="mast wrap">
+<div class="lead"><div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> V1.1.0</div>
+<h1>随口一问，<br><em>少带上下文</em><u></u></h1>
+<p>在 Codex 里临时降档，少用 Token。<br>是否精简由你定。接着聊项目，前文还在。</p>
+<div class="actions"><a class="cta" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg> 体验一次精简</a></div><div class="meta">macOS 14+ · 通用版 · 已签名，未经 Apple 公证</div></div>
+<div class="art"><div class="field" aria-hidden="true"><div class="grid"></div><canvas id="field"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div><button class="motion" aria-label="暂停字符动效" title="暂停字符动效">Ⅱ</button></div></section>
+<div class="wrap rail"><span>01 <b>/</b> 临时插问</span><span class="track"></span><span>02 <b>/</b> 轻量回答</span><span class="track"></span><span>03 <b>/</b> 继续项目</span><a href="#demo" aria-label="向下看交互演示">↓</a></div>
+<div id="try"></div>
+<section id="demo" class="block wrap">
+<div class="label">01 <span>/</span> 交互演示</div>
+<div class="duo">
+<div class="explain">
+<h2>聊着项目，<br>顺便问一句。</h2>
+<p>独立问题可以少带历史。需要项目细节时，继续用原档和完整上下文。不用专门为小问题另开对话。</p>
+<div class="choices">
+<button data-case="quick" aria-pressed="true"><b>01</b>问个独立问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<button data-case="next" aria-pressed="false"><b>02</b>接着改项目<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 </div>
-<details><summary>查看完整对照和时间成本</summary>
-<table><thead><tr><th>指标</th><th>原生 Codex</th><th>开启 TokenX</th></tr></thead>
-<tbody><tr><td>8 题总 Token</td><td>1,655,288</td><td>4,490</td></tr>
-<tr><td>8 题累计用时</td><td>26.66 秒</td><td>77.37 秒</td></tr>
-<tr><td>17 题累计用时</td><td>70.69 秒</td><td>158.88 秒</td></tr>
-<tr><td>17 题主请求未缓存输入</td><td>207,659</td><td>207,882</td></tr></tbody></table>
-<p>一次判断超时，用量不完整，因此没有计算 17 题的总 Token 降幅。两组顺序运行，网络和缓存状态可能不同。</p></details>
-<p class="note">早期预览版单组实测。原生请求中大量输入已命中缓存，Token 降幅不能直接换算成额度节省。判断和等待选择会增加时间，这组独立问题平均每题多等了 6.34 秒。</p>
-</div></section>
-<section class="latest wrap"><div class="eyebrow">新版观察　/　原生桌面端</div>
-<h2>问完小问题，还记得前文吗？</h2>
-<p>我们在一条约 22 万 Token 的长会话中留下核对码，穿插五道编程小题，再请 Codex 回忆。它答对了核对码。</p>
-<div class="meter"><strong>99.93%</strong> 追问时的输入缓存命中率</div>
-<p>这次追问共输入 218,824 Token，其中 218,677 命中缓存。五道小题首次有四道精简成功，另一道重试后成功。缓存命中情况随会话而变。</p>
+</div>
+<div class="demo-window">
+<div class="tbar"><span><i></i><i></i><i></i></span>Codex　/　登录页设计<span>网页模拟</span></div>
+<div class="sample">
+<div class="context"><span>前文</span>登录页用深色背景，主按钮用薄荷绿。</div>
+<div class="question" id="ask">CSS 的 gap 是干什么的？</div>
+<div class="decision"><span class="prompt">&gt;_</span><div><strong id="what">建议精简这一次</strong><p id="why">轻度推理 · 只带当前问题</p></div><button id="keep">保持原样</button></div>
+<div id="answer" aria-live="polite">点「模拟发送」开始 3 秒倒计时，看看你能做哪些选择。</div>
+<div class="control"><span id="level">原档 Ultra</span><button id="run">模拟发送 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+</div></div></div>
+<div class="aside-note">网页演示不会发送请求。首次精简由你确认开启，之后可在 3 秒内选择「保持原样」。</div>
 </section>
-<section id="mac" class="wrap"><img src="tokenx.png" width="72" height="72" alt=""><h2>TokenX for CodeX</h2>
-<p>macOS 14+　·　Apple 芯片和 Intel Mac</p>
-<div class="actions"><a class="primary" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg width="20" height="23" viewBox="0 0 24 27" aria-hidden="true"><path fill="currentColor" d="M17.5 0c.14 1.49-.51 3.05-1.47 4.17-.97 1.16-2.59 2.03-4.07 1.91-.2-1.43.53-3.03 1.52-4.05C14.53.91 16.25.12 17.5 0ZM22.97 19.37c-.42 1.03-.62 1.5-1.15 2.42-1.15 2-2.77 4.47-4.79 4.5-1.84.03-2.32-1.24-4.79-1.23-2.46.01-3.01 1.26-4.85 1.23-2.02-.03-3.55-2.25-4.7-4.24C-.53 16.41-.88 9.8 3.45 7.24c2.17-1.28 4.49-1.29 6.99-.29 1.25.5 1.65.49 2.94-.01 1.73-.68 5.78-1.97 8.82 1.69-3.79 2.27-3.67 8.28.77 10.74Z"/></svg>下载 Mac 版</a><button data-open="install">安装指南 ↗</button></div>
-<small>1.1.0 · 约 20 MB · Developer ID 已签名，未经 Apple 公证</small>
-<details><summary>校验安装包</summary><code>SHA-256<br>b423e912977a17e0bd2b60ff3f6d20ee5b1e1d34099c76891e8b25ac311675d2</code></details></section>
+<section class="tools"><div class="wrap toolrow">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3v6m7 6v6M3 12h11m4 0h3M16 9v6"/></svg><h3>降到哪一档，由你定</h3><p>默认降至最低可用档。也可以只降一级，或指定目标档位。</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v6H5zM5 14h14v7H5zM9 6h3m-3 11h5"/></svg><h3>保留多少前文，自己选</h3><p>只留当前问题，或多带最近 1 轮、3 轮问答。项目说明也能单独保留。</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg><h3>每次改了什么，随时查</h3><p>打开「精简记录」，按会话和问题核对实际档位、用量与耗时。</p></div>
+</div></section>
+<div id="data"></div>
+<section id="report" class="wrap block" aria-labelledby="result-title">
+<div class="proof-head"><div class="label">02 <span>/</span> 长会话实测</div><small>3 组对照中，总 Token 降幅最大的一组</small></div>
+<h2 id="result-title">同样聊 5 轮，<span>少用 <em>59.8%</em> 的 Token。</span></h2>
+<p class="desc">从同一段约 21 万 Token 的对话出发，先聊调试，穿插 3 个编程小问题，再回到项目。</p>
+<div class="split-proof">
+<div role="group" aria-label="5 轮总 Token 对比">
+<div class="proof-bar"><div><span>原生 Codex</span><b>1,064,061</b></div><span class="bar" aria-hidden="true"><i style="width:100.0000%"></i></span></div>
+<div class="proof-bar"><div><span>开启 TokenX</span><b>427,807</b></div><span class="bar" aria-hidden="true"><i style="width:40.2051%"></i></span></div>
+</div>
+<div class="recall"><h3>回到项目时的输入缓存命中率</h3>
+<strong>99.86<span>%</span></strong>
+<p>原生为 99.95%。插问后，Codex 还记得之前的调试命令和返回值。</p></div>
+</div>
+<div class="proof-foot"><p><b>5 轮共少用 636,254 个 Token。</b> 总量包含缓存输入和在线复核，无法直接换算成额度。<br>计入复核和 3 秒倒计时，平均每轮多用 2.8 秒。</p>
+<a href="report.html">查看 3 组实测报告 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="wrap block faq" id="faq"><div><div class="label">03 <span>/</span> 使用之前</div><h2>常见问题</h2></div>
+<div>
+<details><summary>精简会删除原来的聊天记录吗？</summary><div class="inside">不会。精简只影响这一次给模型的输入，不改写原会话。下一轮如果需要前文，会继续带上历史，包括刚才的插问和回答。</div></details>
+<details><summary>哪些问题适合精简？</summary><div class="inside">例如独立的概念解释、简单换算。精简时不调用工具。如果要查实时信息、读文件或依据之前的约定修改代码，请用「保持原样」。判断可能出错，你可以在菜单栏调整或暂停。</div></details>
+<details><summary>会把什么发给 OpenAI？</summary><div class="inside">接入后的请求经过本机转发。需要在线复核时，可能额外发送本轮纯文字、会话名和最近最多三轮文字摘录，不带附件或未发送的草稿。正式回答仍由原来的 Codex 模型完成。<button class="inline" data-pop="privacy">数据与隐私 ↗</button></div></details>
+<details><summary>能关闭自动精简吗？</summary><div class="inside">可以。从菜单栏暂停自动精简，或在「精简设置」中关闭自动接入。若不希望某条消息参与判断，请在发送前暂停。点「保持原样」不会撤销已发生的复核用量。</div></details>
+<details><summary>安装和登录需要什么？</summary><div class="inside">需 macOS 14 或以上、带 Codex 的 ChatGPT 桌面端，以及能完成授权的 ChatGPT 账号。可用性以账号和工作区授权页为准。<button class="inline" data-pop="guide">查看安装指南 ↗</button></div></details>
+</div></section>
+<section class="get" id="mac"><div class="wrap"><div class="label">MACOS <span>/</span> V1.1.0</div><h2>下次有个小问题，直接问。</h2>
+<a class="cta" href="TokenX-for-CodeX-1.1.0-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><button class="how" data-pop="guide">安装指南 ↗</button>
+<div class="meta">约 20 MB · Apple 芯片和 Intel 通用 · Developer ID 已签名，未经 Apple 公证</div>
+</div></section>
 </main>
-<footer><span>TokenX for CodeX · 独立开发，与 OpenAI 无隶属关系</span><button data-open="privacy">数据与隐私</button><button data-open="support">请作者喝杯咖啡</button></footer>
-<dialog id="privacy"><form method="dialog"><button class="close" aria-label="关闭"></button></form>
-<h2>数据与隐私</h2><h3>谁会看到我的问题？</h3><p>启用后，TokenX 在本机处理 Codex 请求。部分问题会将本轮文字交给 OpenAI 辅助判断。正式回答仍由 Codex 使用你的账户完成。</p>
-<h3>会额外消耗额度吗？</h3><p>在线判断会消耗账户额度，也可能增加等待时间。选择保持原样不会撤销已经发生的判断用量。可以从菜单栏暂停。</p>
-<h3>我可以控制什么？</h3><p>你可以设置精简时的推理档位和保留内容，在本机查看精简记录及对应的问题摘要，或在设置中关闭自动接入。登录凭据存放在 macOS 钥匙串。</p></dialog>
-  <dialog id="support" aria-labelledby="support-title" aria-describedby="support-hint">
-    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
-    <h2 id="support-title">请作者喝杯咖啡</h2>
-    <p id="support-hint" class="caption">用微信扫一扫，感谢你的支持。</p>
-    <div class="qr">
-      <img src="./coffee.jpg" width="828" height="1124" alt="作者的微信赞赏码">
-    </div>
-    <a href="./coffee.jpg" download="TokenX for CodeX-微信赞赏码.jpg" target="_blank" rel="noopener" class="save-code">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-      </svg>
-      <span>保存赞赏码</span>
-    </a>
-  </dialog>
-<dialog id="install" aria-labelledby="install-title">
-    <form method="dialog"><button class="close" aria-label="关闭"></button></form>
-    <h2 id="install-title">安装指南</h2>
-    <p class="caption">支持 Apple 芯片和 Intel Mac。需要 macOS 14 或更高版本，以及含 Codex 的 ChatGPT 桌面端。</p>
-    <ol>
-      <li><h3>拖入「应用程序」</h3><p>打开下载的 DMG，将 TokenX for CodeX 拖入「应用程序」。从旧版升级时，先退出旧版，避免同时开启两个版本。</p></li>
-      <li><h3>使用 ChatGPT 登录</h3><p>打开 TokenX for CodeX，点「Sign in with ChatGPT」，在 Mac 的默认浏览器中完成授权。若授权失败，可从菜单栏选择「导出登录日志」。</p></li>
-      <li><h3>回到 Codex</h3><p>如需重启，TokenX for CodeX 会等任务结束后自动重启一次 Codex。菜单栏图标出现对勾后，照常提问就好。</p></li>
-    </ol>
-    <p><a href="TokenX-for-CodeX-Diagnostics-1.1.0.dmg" download>下载独立登录诊断工具 ↗</a></p><p class="fine">诊断工具已签名，未经 Apple 公证。授权后会发送一条固定示例，消耗少量额度。导出日志前请先检查内容。</p><p class="fine" id="first-open">App 已使用 Developer ID 签名，尚未通过 Apple 公证。若首次打开时 Mac 提示无法验证，请先确认来源可信，再参阅 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 的打开说明</a>。</p>
-  </dialog></body></html>
+<footer class="wrap"><div><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> TokenX <small>for CodeX</small></a><p>独立开发，与 OpenAI 无隶属关系。</p></div>
+<div class="links"><button data-pop="privacy">数据与隐私</button><button data-pop="guide">下载与校验</button><button data-pop="support">请作者喝杯咖啡 ↗</button></div></footer>
+<dialog id="guide" aria-labelledby="install-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="install-title">安装指南</h2>
+<h3>01　安装 Mac 通用版</h3><p>退出旧版，打开 DMG，将 TokenX for CodeX 拖入「应用程序」。安装包已使用 Developer ID 签名，未经 Apple 公证。请核对来源和签名，遇到系统提示可参考 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 官方说明</a>。</p>
+<h3>02　使用 ChatGPT 登录</h3><p>在应用里点「Sign in with ChatGPT」，在默认浏览器完成授权。请确认账号和工作区允许连接。</p>
+<h3>03　照常使用 Codex</h3><p>已打开的 Codex 需要重启一次。默认会等任务结束，菜单栏出现对勾后就可以提问。第一次建议精简时，由你选择是否开启。</p>
+<a class="inline" href="TokenX-for-CodeX-1.1.0-universal.dmg" download>↓ 下载 Mac 版</a>
+<details><summary>安装包 SHA-256</summary><code>b423e912977a17e0bd2b60ff3f6d20ee5b1e1d34099c76891e8b25ac311675d2</code></details>
+<details><summary>登录有问题？</summary><p>可从菜单栏导出登录日志，或下载独立的签名诊断工具（未公证）。授权后会发送固定示例，消耗少量额度。分享日志前请检查内容。</p><a href="TokenX-for-CodeX-Diagnostics-1.1.0.dmg" download>↓ 下载登录诊断工具</a></details></dialog>
+<dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="privacy-title">数据与隐私</h2><h3>本机处理</h3><p>TokenX 在本机接入桌面端请求。登录凭据保存在 macOS 钥匙串，可以从菜单栏断开账户。精简记录保存状态、时间和用量等信息。查看记录时可从本机会话关联问题，分享前请检查内容。</p><h3>在线处理</h3><p>必要时，复核会将本轮文字、会话名和最近最多三轮文字摘录发给 OpenAI。正式回答按当轮设置发送。已发生的在线复核会消耗额度，即便最后保持原样。</p><h3>网页演示</h3><p>只在浏览器中模拟，不连接你的 Codex，不发送演示内容。</p></dialog>
+<dialog id="support" aria-labelledby="support-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="support-title">请作者喝杯咖啡</h2><p>微信扫码，感谢你的支持。</p><img src="coffee.jpg" alt="作者的微信赞赏码" width="236" height="320"><a href="coffee.jpg" download>保存赞赏码 ↓</a></dialog>
+</body></html>
