@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d0c">
 <title>EcoX · 长会话实测报告</title>
-<meta name="description" content="在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。">
-<script defer src="en.js?v=gain1"></script>
+<meta name="description" content="在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和继续讨论项目时的缓存。">
+<script defer src="en.js?v=copy1"></script>
 <link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=gain1">
 </head>
 <body class="lab">
@@ -50,7 +50,7 @@
 <p class="note">每轮分别计算主回答和复核。先从输入总量中扣除缓存部分，再把未缓存输入、缓存输入和输出分别乘上对应的费率。三项相加后除以 100 万，再汇总所有轮次。输出已含推理，缓存只计一次。</p></details>
 </section>
 <section><h2>每个问题各用了多少？</h2>
-<p class="intro">第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮回到项目，恢复原来的推理档位和上下文。</p>
+<p class="intro">第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮继续讨论项目，恢复原来的推理档位和上下文。</p>
 <details open><summary>第 1 组　·　少用 635,993 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">问题类型</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目回顾</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,469</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.59 秒</td><td data-col="扣除等待后">19.82 秒</td></tr>
 <tr><th scope="row">2　概念解释</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">212,986</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.98 秒</td><td data-col="扣除等待后">5.33 秒</td></tr>
 <tr><th scope="row">3　概念对比</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,045</td><td data-col="开启后总量">800</td><td data-col="其中复核">637</td><td data-col="原生用时">2.74 秒</td><td data-col="扣除等待后">5.16 秒</td></tr>

@@ -563,7 +563,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
       <div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> v1.1.0</div>
       <h1 id="headline"><span>给你的 Codex</span><br><span>加个 <em>Eco 模式</em><u></u></span></h1>
       <p class="value">自动帮你节省 Codex 用量的 Mac 助手。</p>
-<p class="how">简单问题，降低推理强度，少带上下文。回到项目时，自动恢复你的推理设置和完整上下文。</p>
+<p class="how">简单问题，轻量推理，精简上下文。复杂问题或关联提问，恢复原有推理强度和完整上下文。</p>
 <div class="features"><span>自动判断</span><span>自动切换</span><span>可手动保留设置</span></div>
 <div class="actions"><a class="cta" href="https://ecox.leonlink.top/EcoX-1.1.0-69-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#report">能省多少？ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a></div>
       <div class="meta">macOS 14+ · 通用版 · 需要 ChatGPT Plus 及以上账号登录</div>
@@ -596,7 +596,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
 <div class="split-proof">
 <div class="recall saving gain"><h3>预估节省额度</h3><strong>15.9<span>%</span></strong><p>50.96 → 42.87 Credits</p></div>
 <div class="recall gain"><h3>Token 用量降幅</h3><strong>59.8<span>%</span></strong><p>1,063,931 → 427,854 Token</p></div>
-<div class="recall"><h3>回到项目时的缓存命中率</h3>
+<div class="recall"><h3>继续讨论项目时的缓存命中率</h3>
 <strong>99.86<span>%</span></strong>
 <p>原生 99.95%，<small>差距可忽略不计。</small></p></div>
 </div>
@@ -645,7 +645,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "平均少用 636,077 个": "636,077 fewer on average",
   "预估 Credits 降幅": "Estimated credit savings",
   "平均少用 8.09 Credits": "8.09 fewer credits on average",
-  "项目追问缓存命中率": "Cache hit rate on return",
+  "项目追问缓存命中率": "Cache hit rate on project follow-up",
   "原生 99.95%": "Native 99.95%",
   "平均每轮多用": "Extra time per turn",
   "1.28 秒": "1.28 s",
@@ -697,7 +697,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "在线复核 · GPT-6 Luna": "Online review · GPT-6 Luna",
   "每轮分别计算主回答和复核。先从输入总量中扣除缓存部分，再把未缓存输入、缓存输入和输出分别乘上对应的费率。三项相加后除以 100 万，再汇总所有轮次。输出已含推理，缓存只计一次。": "Calculate answers and reviews separately. Subtract cached input from total input. Multiply new input, cached input and output by their respective rates, add them up and divide by one million. Sum across turns. Output includes reasoning, and cached input counts once.",
   "每个问题各用了多少？": "Usage by question",
-  "第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮回到项目，恢复原来的推理档位和上下文。": "Turn 1 revisited the project. Eco handled the next three programming questions in all runs. Turn 5 resumed the project with the original reasoning effort and context.",
+  "第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮继续讨论项目，恢复原来的推理档位和上下文。": "Turn 1 revisited the project. Eco handled the next three programming questions in all runs. Turn 5 continued the same discussion with the original reasoning effort and context.",
   "第 1 组　·　少用 635,993 个 Token": "Run 1 · 635,993 fewer tokens",
   "本轮处理": "Decision",
   "原生总量": "Native total",
@@ -757,7 +757,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "目标为最低可用档，配置保留最近 1 轮。脚本在出现 Eco 建议后等待 3 秒再确认，用于模拟自动倒计时。没有操作前台窗口。测试不计应用启动和打开会话的耗时。": "Lowest available effort, one recent turn retained. A script waited three seconds before confirming each Eco suggestion to simulate the countdown. No foreground interaction. Timing excludes app startup and opening conversations.",
   "题目和范围": "Questions and scope",
   "返回首页 →": "Back to home →",
-  "在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。": "Three native and Eco comparisons in one long conversation. Five-turn token usage, estimated credits, timing and cache hits, including reviews and reporting decision time separately.",
+  "在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和继续讨论项目时的缓存。": "Three native and Eco comparisons in one long conversation. Five-turn token usage, estimated credits, timing and cache hits, including reviews and reporting decision time separately.",
   "全部三组累计用量和答完时间": "Usage and completion time for all runs",
   "每组五轮的预估 Credits，开启 Eco 一栏包含复核": "Five-turn credit estimates including reviews with Eco",
   "每百万 Token 的标准 Credits 费率": "Standard credits per million tokens",
@@ -809,7 +809,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "的 Token。": " fewer tokens.",
   "在一段约 21 万 Token 的长对话里，先聊项目，中间 3 个编程小问题用 Eco 回答，再继续聊项目。": "In a chat with about 210,000 tokens, we paused project work to ask three short programming questions with Eco, then returned to the project.",
   "预计节省额度": "Estimated credit savings",
-  "回到项目时的缓存命中率": "Cache hit rate on return",
+  "继续讨论项目时的缓存命中率": "Cache hit rate on project follow-up",
   "原生 99.95%，": "Native: 99.95%. ",
   "差距可忽略不计。": "Negligible difference.",
   "为什么额度降幅更小？": "Why are credit savings smaller?",
@@ -883,7 +883,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "，": ".",
   "。": ".",
   "自动帮你节省 Codex 用量的 Mac 助手。": "A Mac assistant that helps you save Codex credits.",
-  "简单问题，降低推理强度，少带上下文。回到项目时，自动恢复你的推理设置和完整上下文。": "Chat as usual. EcoX uses less reasoning and context for simple questions. When you need earlier details, it restores your settings and full context.",
+  "简单问题，轻量推理，精简上下文。复杂问题或关联提问，恢复原有推理强度和完整上下文。": "EcoX uses lighter reasoning and less context for simple questions. For complex questions or related follow-ups, it restores your original reasoning level and full context.",
   "自动判断": "Auto-detect",
   "自动切换": "Auto-switch",
   "可手动保留设置": "You can override",
