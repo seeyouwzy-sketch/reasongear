@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#080d0c">
 <title>EcoX · 长会话实测报告</title>
 <meta name="description" content="在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。">
-<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css">
+<script defer src="en.js?v=69"></script>
+<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=69">
 </head>
 <body class="lab">
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="wordmark">Eco<span>X</span></span><small>Eco Mode for Codex</small></a><a class="back" href="index.html#report">← 返回首页</a></div></header>
@@ -95,7 +96,7 @@
 <p><b>Eco 设置</b>目标为最低可用档，配置保留最近 1 轮。脚本在出现 Eco 建议后等待 3 秒再确认，用于模拟自动倒计时。没有操作前台窗口。测试不计应用启动和打开会话的耗时。</p>
 <p><b>题目和范围</b>第 1 轮和第 5 轮各追问一段历史细节。独立题依次为「Python 的 set 是什么原理？」「Python 中 list 和 tuple 有什么区别？」「什么是二分查找？」均要求只用一句话回答。对照重复使用同一会话和题目，结果仅描述这个场景。</p>
 <p><b>完整性</b>第 2 组有一次接入检查未通过，当时还未发题。等接入就绪后重新开始。所有已发题的回合均已纳入，CSV 只保留问题摘要、处理方式和逐轮数据。</p></section>
-<div class="tail"><a class="back" href="index.html#demo">体验 Eco 模式 →</a></div>
+<div class="tail"><a class="back" href="index.html#top">返回首页 →</a></div>
 </main>
 <footer class="wrap"><a href="index.html">EcoX</a><a href="ecox-5-turns.csv" download>下载逐轮 CSV ↓</a></footer>
 </body></html>

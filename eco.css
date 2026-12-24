@@ -448,3 +448,52 @@ dialog{padding:24px}
 
 #support{text-align:center;width:min(92vw,380px)}
 #support img{border-radius:0;margin:22px auto 0}
+
+#scenario [hidden]{display:none!important}
+#thinking{display:inline-flex;gap:9px;align-items:center;color:#74ecf0;font-size:14px}
+[data-stage=light] #thinking{color:#adff68}
+#thinking:before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ecox-spin .8s linear infinite}
+@keyframes ecox-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#thinking:before{animation:none}}
+
+:lang(en) #demo-title span + span { margin-inline-start:.22em }
+:lang(en) #result-title span { margin-inline-start:.22em }
+:lang(en) .reading { font-size:3.5cqw }
+:lang(en) .reading #level { font-size:8cqw }
+@media(max-width:760px){
+  :lang(en) #demo-title {font-size:6.3vw}
+  :lang(en) #demo-title span {display:block;margin-inline-start:0}
+  :lang(en) #result-title span {display:block;margin-inline-start:0}
+}
+.lead .value{font-weight:600;color:#edf9ef;line-height:1.4}
+.lead .how{font-size:clamp(15px,1.13vw,18px);line-height:1.8;margin-top:11px;max-width:29em;text-wrap:pretty}
+.features,.key,.tagline{display:flex;align-items:center;gap:10px;color:#bacfc4;font-size:14px;flex-wrap:wrap}
+.features{margin-top:20px;gap:20px}
+.features span:before{content:"✓";color:var(--hi);margin-right:5px}
+.lead .actions{margin-top:27px}
+.key{margin:16px 0 25px}
+#demo .desc{margin-bottom:0}
+.key b,.tagline b{font-size:13px;color:var(--hi);background:#a3ff6410;padding:4px 9px;border-radius:5px}
+.key b:last-child,.normal b{color:#74ecf0;background:#74ecf011}
+.key b:last-child{margin-left:14px}
+.brief p{white-space:normal;font-size:15px}
+.exchange,#follow{gap:10px}
+#follow{padding-top:9px}
+.export{font-family:inherit}
+#answer,.export{font-size:16px}
+.normal+.reply:before{color:#74ecf0}
+#report .saving{border:0;padding:0;margin:0}
+#report .saving strong{color:var(--hi)}
+#report .recall:last-child strong{color:#74ecf0}
+#report .split-proof{grid-template-columns:1fr 1fr 1.1fr}
+#demo-title em{white-space:nowrap}
+@media(max-width:800px){
+#report .split-proof{grid-template-columns:1fr}
+.features,.key,.tagline{font-size:12px;gap:7px}
+.key b,.tagline b{font-size:12px;padding:3px 5px}
+.key b:last-child{margin-left:4px}
+.brief p{font-size:14px}
+.lead .how{font-size:14px}
+#answer,.export{font-size:14px}
+}
+html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
