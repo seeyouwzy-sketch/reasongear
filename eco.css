@@ -144,7 +144,7 @@ dialog{padding:24px}
 .recall strong{display:block;font:500 clamp(42px,4.55vw,70px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--hi);margin:12px 0}
 .recall strong span{font-size:.64em;margin-left:.09em}
 .recall p{max-width:26em;font-size:clamp(14px,1.14vw,17px);line-height:1.6}
-.recall.saving strong{color:#74ecf0}
+.recall.saving strong{color:#d1d9dc}
 .recall.saving p{font-family:var(--mono);letter-spacing:-.04em}
 .recall.saving p,.recall h3{white-space:nowrap}
 .recall h3{font-size:clamp(14px,1.25vw,18px)}
@@ -168,7 +168,7 @@ dialog{padding:24px}
 .lab .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8%;border-block:1px solid var(--line);padding:26px 0;margin:24px 0 16px}
 .lab .figures>div+div{padding-left:8%;border-left:1px dashed #405747}
 .lab .figures b{display:block;font:500 clamp(31px,3.1vw,46px)/1.2 var(--mono);letter-spacing:-.065em;color:var(--hi);margin:12px 0 5px}
-.lab .figures .estimated b{color:#74ecf0}
+.lab .figures .estimated b{color:#d1d9dc}
 .lab .figures small{font-size:14px;color:var(--soft)}
 .lab .note{font-size:14px;color:var(--soft);max-width:62em}
 .lab #credits>.scroll tbody tr:last-child :is(td,th){color:var(--hi)}
@@ -236,9 +236,9 @@ dialog{padding:24px}
 /* The conversation and its current reasoning level stay in view together. */
 #demo-title{text-wrap:balance}
 #demo-title span{display:inline-block;white-space:nowrap}
-#scenario{--signal:#74ecf0;--glow:rgba(80,238,228,.08);--inset:clamp(24px,3.1vw,50px)}
+#scenario{--signal:#d1d9dc;--glow:rgba(209,217,220,.08);--inset:clamp(24px,3.1vw,50px)}
 #scenario[data-stage="light"],#scenario[data-stage="waiting"]{--signal:var(--hi);--glow:rgba(160,250,100,.09)}
-#scenario[data-stage="back"],#scenario[data-stage="same"]{--signal:#74ecf0;--glow:rgba(78,230,216,.08)}
+#scenario[data-stage="back"],#scenario[data-stage="same"]{--signal:#d1d9dc;--glow:rgba(209,217,220,.08)}
 .stage{display:grid;grid-template-columns:57% 43%;isolation:isolate}
 .thread{padding:32px var(--inset);min-width:0;display:flex;flex-direction:column}
 .brief{display:flex;gap:18px;align-items:center;padding-bottom:24px;border-bottom:1px dashed #314436;color:var(--soft);font-size:14px}
@@ -248,7 +248,7 @@ dialog{padding:24px}
 .brief p,.landscape{transition:opacity .28s,filter .28s}
 [data-stage=light] .brief :is(p,.landscape){opacity:.48;filter:grayscale(1)}
 [data-stage=light] #brief-state{color:var(--hi)}
-[data-stage=back] .brief b,.export span{color:#74ecf0}
+[data-stage=back] .brief b,.export span{color:#d1d9dc}
 .exchange{flex:1;display:flex;flex-direction:column;padding-top:24px;gap:16px;font-size:clamp(16px,1.26vw,19px)}
 .user-line{align-self:flex-end;color:#e9fff0;background:#1a2f29;border-radius:13px 13px 3px 13px;padding:10px 16px;width:fit-content;max-width:95%}
 [data-stage=ready] #ask{background:#101e18;outline:1px dashed #6e927d;outline-offset:-1px}
@@ -258,7 +258,7 @@ dialog{padding:24px}
 .reply:before{content:'>_';font:700 1em/1 var(--mono);color:var(--hi);margin-right:12px;letter-spacing:-.12em}
 #follow{display:flex;flex-direction:column;gap:16px}
 .export{font:500 1em/1.6 var(--mono);}
-.export:before{color:#74ecf0}
+.export:before{color:#d1d9dc}
 .gear-box{position:relative;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #304537;padding:32px var(--inset);background:radial-gradient(ellipse at 40% 37%,var(--glow),transparent 74%),#0e1815;isolation:isolate}
 .gear-box:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#97f8b129 .9px,transparent 1px) center/16px 16px;mask-image:linear-gradient(235deg,black,transparent 78%)}
 /* Same illuminated scale as the main instrument, driven by the conversation. */
@@ -392,7 +392,7 @@ dialog{padding:24px}
 #headline span{white-space:nowrap}
 #headline em{letter-spacing:-.035em}
 .instrument{position:relative;isolation:isolate;container-type:inline-size;--tone:var(--hi);--text:#162309}
-.instrument[data-mode=normal]{--tone:#74ecf0;--text:#032127}
+.instrument[data-mode=normal]{--tone:#d1d9dc;--text:#032127}
 .gauge{aspect-ratio:1.2}
 #dial{width:100%;display:block;height:auto;pointer-events:none}
 .selector{position:absolute;bottom:7.3%;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;background:#0d1714;border:1px solid #395245;box-shadow:0 4px 14px #0006,inset 0 0 8px #0003;border-radius:30px;padding:4px;gap:2px}
@@ -426,9 +426,9 @@ dialog{padding:24px}
 @media(max-width:390px){.actions a{padding-inline:4px}}
 
 [data-stage=light] .brief :is(p,.landscape){opacity:.62}
-[data-stage=light] #run{background:#74ecf0;color:#052029}
-[data-stage=light] #run:hover{background:#b9fdff}
-#demo-title .restore{color:#74ecf0}
+[data-stage=light] #run{background:#d1d9dc;color:#052029}
+[data-stage=light] #run:hover{background:#e8edef}
+#demo-title .restore{color:#d1d9dc}
 .proof-bar .bar{transform:skewX(-12deg);mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px);margin-inline:3px}
 .proof-bar .bar i{background:#759288}
 .proof-bar+.proof-bar .bar i{background:linear-gradient(90deg,#48da95,#afff68)}
@@ -450,7 +450,7 @@ dialog{padding:24px}
 #support img{border-radius:0;margin:22px auto 0}
 
 #scenario [hidden]{display:none!important}
-#thinking{display:inline-flex;gap:9px;align-items:center;color:#74ecf0;font-size:14px}
+#thinking{display:inline-flex;gap:9px;align-items:center;color:#d1d9dc;font-size:14px}
 [data-stage=light] #thinking{color:#adff68}
 #thinking:before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ecox-spin .8s linear infinite}
 @keyframes ecox-spin{to{transform:rotate(360deg)}}
@@ -474,14 +474,14 @@ dialog{padding:24px}
 .key{margin:16px 0 25px}
 #demo .desc{margin-bottom:0}
 .key b,.tagline b{font-size:13px;color:var(--hi);background:#a3ff6410;padding:4px 9px;border-radius:5px}
-.key b:last-child,.normal b{color:#74ecf0;background:#74ecf011}
+.key b:last-child,.normal b{color:#d1d9dc;background:#d1d9dc11}
 .key b:last-child{margin-left:14px}
 .brief p{white-space:normal;font-size:15px}
 .exchange,#follow{gap:10px}
 #follow{padding-top:9px}
 .export{font-family:inherit}
 #answer,.export{font-size:16px}
-.normal+.reply:before{color:#74ecf0}
+.normal+.reply:before{color:#d1d9dc}
 #report .saving{border:0;padding:0;margin:0}
 #report .saving strong{color:var(--hi)}
 
