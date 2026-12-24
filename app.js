@@ -71,12 +71,12 @@ function reasoningMeter() {
 }
 const turnDial=reasoningMeter()
 const stages = {
-  ready:   {phase:'正在聊项目', context:'完整上下文', action:'发送这个问题', next:'waiting'},
-  waiting: {phase:'建议开启 Eco', from:'极高', eco:true, context:'只带这一问'},
-  light:   {phase:'简单问题', from:'极高', eco:true, context:'只带这一问', action:'接着问横幅怎么导出', next:'back'},
-  kept:    {phase:'已保持原样', context:'完整上下文', action:'接着问横幅怎么导出', next:'same'},
-  back:    {phase:'回到项目', from:'轻度', context:'恢复完整上下文', action:'再试一次', next:'ready'},
-  same:    {phase:'继续聊项目', context:'完整上下文', action:'再试一次', next:'ready'}
+  ready:   {phase:window.ecoxText('正在聊项目'), context:window.ecoxText('完整上下文'), action:window.ecoxText('发送这个问题'), next:'waiting'},
+  waiting: {phase:window.ecoxText('建议开启 Eco'), from:window.ecoxText('极高'), eco:true, context:window.ecoxText('只带这一问')},
+  light:   {phase:window.ecoxText('简单问题'), from:window.ecoxText('极高'), eco:true, context:window.ecoxText('只带这一问'), action:window.ecoxText('接着问横幅怎么导出'), next:'back'},
+  kept:    {phase:window.ecoxText('已保持原样'), context:window.ecoxText('完整上下文'), action:window.ecoxText('接着问横幅怎么导出'), next:'same'},
+  back:    {phase:window.ecoxText('回到项目'), from:window.ecoxText('轻度'), context:window.ecoxText('恢复完整上下文'), action:window.ecoxText('再试一次'), next:'ready'},
+  same:    {phase:window.ecoxText('继续聊项目'), context:window.ecoxText('完整上下文'), action:window.ecoxText('再试一次'), next:'ready'}
 }
 let countdown
 function showStage(stage) {
@@ -84,20 +84,35 @@ function showStage(stage) {
   const waiting = stage === 'waiting'
   const project = stage === 'back' || stage === 'same'
   const {phase, from, eco=false, context, action} = stages[stage]
+  const delay = eco ? 500 : 3500
+  const thinking = $('thinking')
+  const busy = project || stage === 'kept' || stage === 'light'
+  const reply = project ? document.querySelector('#follow .export') : $('answer')
   const keepFocus = scene.contains(document.activeElement)
   scene.dataset.stage = stage
-  $('mode').textContent = eco ? 'ECO' : '原设置'
+  $('mode').textContent = eco ? 'ECO' : window.ecoxText('原设置')
   $('phase').textContent = phase
   $('from').hidden = !from
   $('from').textContent = from ? from + ' → ' : ''
-  $('current').textContent = eco ? '轻度' : '极高'
+  $('current').textContent = eco ? window.ecoxText('轻度') : window.ecoxText('极高')
   turnDial(eco)
   $('why').textContent = context
   $('answer').hidden = stage === 'ready' || waiting
   $('follow').hidden = !project
-  $('brief-state').textContent = stage === 'light' ? '本轮未带横幅要求' : stage === 'back' ? '已带回横幅要求' : '首页横幅要求'
+  $('brief-state').textContent = stage === 'light' ? window.ecoxText('本轮未带横幅要求') : stage === 'back' ? window.ecoxText('已带回横幅要求') : window.ecoxText('首页横幅要求')
   $('pending').hidden = !waiting
-  run.hidden = waiting
+  run.hidden = waiting || busy
+  thinking.hidden = !busy
+  if (busy) {
+    reply.hidden = true
+    thinking.textContent = (eco ? 'Eco' : window.ecoxText('极高推理')) + window.ecoxText(' · 思考中')
+    setTimeout(() => {
+      reply.hidden = false
+      thinking.hidden = true
+      run.hidden = false
+      if (keepFocus && document.activeElement === document.body) run.focus({preventScroll:true})
+    }, delay)
+  }
   if (waiting) {
     let seconds = 3
     $('count').textContent = seconds
@@ -113,7 +128,7 @@ function showStage(stage) {
 }
 run.onclick = () => {
   const stage = stages[scene.dataset.stage].next
-  if (stage) showStage(stage)
+  if (stage && !run.hidden) showStage(stage)
 }
 keep.onclick = () => {
   if (scene.dataset.stage === 'waiting') showStage('kept')

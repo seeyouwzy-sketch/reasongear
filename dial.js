@@ -6,8 +6,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const width = 660, height = 550, cx = 330, cy = 282
   const rad = Math.PI / 180, start = 137, end = 403
-  const eco = {key:'eco', name:'ECO', stop:.292, rgb:'159,255,99', text:'轻度推理 · 只带这一问'}
-  const normal = {key:'normal', name:'NORMAL', stop:.94, rgb:'116,236,240', text:'原有推理强度 · 完整上下文'}
+  const eco = {key:'eco', name:'ECO', stop:.292, rgb:'159,255,99', text:window.ecoxText('轻度推理 · 只带这一问')}
+  const normal = {key:'normal', name:'NORMAL', stop:.94, rgb:'116,236,240', text:window.ecoxText('原有推理强度 · 完整上下文')}
   const buttons = [...panel.querySelectorAll('[data-pick]')]
   let mode = eco, position = 0, animation
   let ctx=screen
