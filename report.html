@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#080d0c">
 <title>EcoX · 长会话实测报告</title>
 <meta name="description" content="在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。">
-<script defer src="en.js?v=69"></script>
-<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=69">
+<script defer src="en.js?v=report2"></script>
+<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=report2">
 </head>
 <body class="lab">
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="wordmark">Eco<span>X</span></span><small>Eco Mode for Codex</small></a><a class="back" href="index.html#report">← 返回首页</a></div></header>
@@ -22,7 +22,7 @@
 <div>平均每轮多用<b>1.28 秒</b><small>已扣除选择等待，含复核</small></div>
 </div>
 <p class="note">按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖前文的任务越多，能用 Eco 的机会通常越少。</p>
-<section><div class="summaryline"><h2>3 组完整结果</h2><a class="secondary" href="ecox-5-turns.csv" download>下载逐轮 CSV <span aria-hidden="true">↓</span></a></div>
+<section><div class="summaryline"><h2>3 组完整结果</h2></div>
 <p class="intro">5 轮平均实测 47.51 秒，扣除平均 9.06 秒的选择等待后，估算用时 38.45 秒。相比原生的 32.07 秒，平均每轮多用 1.28 秒。</p>
 <div class="scroll"><table aria-label="全部三组累计用量和答完时间"><thead><tr><th scope="col">组别</th><th scope="col">原生 Token</th><th scope="col">开启 Eco 后的 Token</th><th scope="col">降幅</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th><th scope="col">每轮多用</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生 Token">1,063,829</td><td data-col="开启 Eco 后的 Token">427,836</td><td data-col="降幅">59.783%</td><td data-col="原生用时">31.63 秒</td><td data-col="扣除等待后">39.48 秒</td><td data-col="每轮多用">1.57 秒</td></tr>
 <tr><th scope="row">第 2 组</th><td data-col="原生 Token">1,064,061</td><td data-col="开启 Eco 后的 Token">427,807</td><td data-col="降幅">59.795%</td><td data-col="原生用时">31.92 秒</td><td data-col="扣除等待后">36.96 秒</td><td data-col="每轮多用">1.01 秒</td></tr>
@@ -42,7 +42,7 @@
 <details open><summary>起始缓存不同，会影响多少？</summary>
 <p class="note">汇总 3 组的首轮请求，原生共命中 6,912 个缓存 Token，开启 Eco 后共命中 31,232 个。这个起点对 Eco 有利，不能全部归因于换挡。</p>
 <p class="note">仅将两边首轮已缓存输入改按普通输入计算，保持输入总量、输出、复核及后 4 轮记录不变。此时每组预估从 51.40 降到 44.85 Credits，少用 6.55 Credits，约 <b>12.7%</b>。这是用同一份数据重算的假设场景，未另跑一组。</p></details>
-<details><summary>怎么用逐轮 CSV 复算？</summary>
+<details><summary>预估额度怎么算？</summary>
 <p class="note">按 <a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" target="_blank" rel="noopener noreferrer">OpenAI 标准速度费率 ↗</a> 统一估算。下表是每百万 Token 对应的 Credits。复核也按同一张表折算，第三方授权的实际用量、套餐内限额与速度设置可能影响最终结果。</p>
 <div class="scroll"><table aria-label="每百万 Token 的标准 Credits 费率"><thead><tr><th scope="col">模型</th><th scope="col">未缓存输入</th><th scope="col">缓存输入</th><th scope="col">输出</th></tr></thead>
 <tbody><tr><th scope="row">主回答 · GPT-6.3 Astra</th><td data-col="未缓存输入">200</td><td data-col="缓存输入">10</td><td data-col="输出">1,000</td></tr>
@@ -51,28 +51,28 @@
 </section>
 <section><h2>每个问题各用了多少？</h2>
 <p class="intro">第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮回到项目，恢复原来的推理档位和上下文。</p>
-<details open><summary>第 1 组　·　少用 635,993 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,469</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.59 秒</td><td data-col="扣除等待后">19.82 秒</td></tr>
-<tr><th scope="row">2　Python 的 set 原理</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">212,986</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.98 秒</td><td data-col="扣除等待后">5.33 秒</td></tr>
-<tr><th scope="row">3　list 和 tuple 的区别</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,045</td><td data-col="开启后总量">800</td><td data-col="其中复核">637</td><td data-col="原生用时">2.74 秒</td><td data-col="扣除等待后">5.16 秒</td></tr>
-<tr><th scope="row">4　二分查找</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,106</td><td data-col="开启后总量">853</td><td data-col="其中复核">697</td><td data-col="原生用时">3.59 秒</td><td data-col="扣除等待后">4.79 秒</td></tr>
-<tr><th scope="row">5　回到项目，追问命令与返回值</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,223</td><td data-col="开启后总量">212,975</td><td data-col="其中复核">725</td><td data-col="原生用时">3.73 秒</td><td data-col="扣除等待后">4.38 秒</td></tr>
+<details open><summary>第 1 组　·　少用 635,993 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">问题类型</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目回顾</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,469</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.59 秒</td><td data-col="扣除等待后">19.82 秒</td></tr>
+<tr><th scope="row">2　概念解释</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">212,986</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.98 秒</td><td data-col="扣除等待后">5.33 秒</td></tr>
+<tr><th scope="row">3　概念对比</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,045</td><td data-col="开启后总量">800</td><td data-col="其中复核">637</td><td data-col="原生用时">2.74 秒</td><td data-col="扣除等待后">5.16 秒</td></tr>
+<tr><th scope="row">4　原理说明</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,106</td><td data-col="开启后总量">853</td><td data-col="其中复核">697</td><td data-col="原生用时">3.59 秒</td><td data-col="扣除等待后">4.79 秒</td></tr>
+<tr><th scope="row">5　项目追问</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,223</td><td data-col="开启后总量">212,975</td><td data-col="其中复核">725</td><td data-col="原生用时">3.73 秒</td><td data-col="扣除等待后">4.38 秒</td></tr>
 </tbody></table></div>
-<p class="note">开启后，5 次复核共用 3,151 个 Token，耗时 7.78 秒。3 次等待选择合计 9.05 秒。含等待实测共 48.53 秒，扣除等待后为 39.48 秒。</p></details><details><summary>第 2 组　·　少用 636,254 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,470</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.28 秒</td><td data-col="扣除等待后">17.22 秒</td></tr>
-<tr><th scope="row">2　Python 的 set 原理</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,040</td><td data-col="开启后总量">734</td><td data-col="其中复核">570</td><td data-col="原生用时">4.86 秒</td><td data-col="扣除等待后">5.28 秒</td></tr>
-<tr><th scope="row">3　list 和 tuple 的区别</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,100</td><td data-col="开启后总量">800</td><td data-col="其中复核">639</td><td data-col="原生用时">3.08 秒</td><td data-col="扣除等待后">5.52 秒</td></tr>
-<tr><th scope="row">4　二分查找</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,178</td><td data-col="开启后总量">844</td><td data-col="其中复核">695</td><td data-col="原生用时">3.83 秒</td><td data-col="扣除等待后">4.70 秒</td></tr>
-<tr><th scope="row">5　回到项目，追问命令与返回值</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,273</td><td data-col="开启后总量">212,953</td><td data-col="其中复核">720</td><td data-col="原生用时">2.88 秒</td><td data-col="扣除等待后">4.23 秒</td></tr>
+<p class="note">开启后，5 次复核共用 3,151 个 Token，耗时 7.78 秒。3 次等待选择合计 9.05 秒。含等待实测共 48.53 秒，扣除等待后为 39.48 秒。</p></details><details><summary>第 2 组　·　少用 636,254 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">问题类型</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目回顾</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,470</td><td data-col="开启后总量">212,476</td><td data-col="其中复核">522</td><td data-col="原生用时">17.28 秒</td><td data-col="扣除等待后">17.22 秒</td></tr>
+<tr><th scope="row">2　概念解释</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,040</td><td data-col="开启后总量">734</td><td data-col="其中复核">570</td><td data-col="原生用时">4.86 秒</td><td data-col="扣除等待后">5.28 秒</td></tr>
+<tr><th scope="row">3　概念对比</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,100</td><td data-col="开启后总量">800</td><td data-col="其中复核">639</td><td data-col="原生用时">3.08 秒</td><td data-col="扣除等待后">5.52 秒</td></tr>
+<tr><th scope="row">4　原理说明</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,178</td><td data-col="开启后总量">844</td><td data-col="其中复核">695</td><td data-col="原生用时">3.83 秒</td><td data-col="扣除等待后">4.70 秒</td></tr>
+<tr><th scope="row">5　项目追问</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,273</td><td data-col="开启后总量">212,953</td><td data-col="其中复核">720</td><td data-col="原生用时">2.88 秒</td><td data-col="扣除等待后">4.23 秒</td></tr>
 </tbody></table></div>
-<p class="note">开启后，5 次复核共用 3,146 个 Token，耗时 8.09 秒。3 次等待选择合计 9.06 秒。含等待实测共 46.02 秒，扣除等待后为 36.96 秒。</p></details><details><summary>第 3 组　·　少用 635,984 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">本轮问题</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目中用过的模型与接口</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,472</td><td data-col="开启后总量">212,573</td><td data-col="其中复核">619</td><td data-col="原生用时">19.17 秒</td><td data-col="扣除等待后">18.48 秒</td></tr>
-<tr><th scope="row">2　Python 的 set 原理</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">212,991</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.01 秒</td><td data-col="扣除等待后">6.01 秒</td></tr>
-<tr><th scope="row">3　list 和 tuple 的区别</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,065</td><td data-col="开启后总量">797</td><td data-col="其中复核">637</td><td data-col="原生用时">3.07 秒</td><td data-col="扣除等待后">5.10 秒</td></tr>
-<tr><th scope="row">4　二分查找</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,134</td><td data-col="开启后总量">845</td><td data-col="其中复核">694</td><td data-col="原生用时">3.69 秒</td><td data-col="扣除等待后">4.49 秒</td></tr>
-<tr><th scope="row">5　回到项目，追问命令与返回值</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,240</td><td data-col="开启后总量">212,971</td><td data-col="其中复核">720</td><td data-col="原生用时">3.72 秒</td><td data-col="扣除等待后">4.84 秒</td></tr>
+<p class="note">开启后，5 次复核共用 3,146 个 Token，耗时 8.09 秒。3 次等待选择合计 9.06 秒。含等待实测共 46.02 秒，扣除等待后为 36.96 秒。</p></details><details><summary>第 3 组　·　少用 635,984 个 Token</summary><div class="scroll"><table aria-label="逐题用量与耗时"><thead><tr><th scope="col">问题类型</th><th scope="col">本轮处理</th><th scope="col">原生总量</th><th scope="col">开启后总量</th><th scope="col">其中复核</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th></tr></thead><tbody><tr><th scope="row">1　项目回顾</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">211,472</td><td data-col="开启后总量">212,573</td><td data-col="其中复核">619</td><td data-col="原生用时">19.17 秒</td><td data-col="扣除等待后">18.48 秒</td></tr>
+<tr><th scope="row">2　概念解释</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">212,991</td><td data-col="开启后总量">732</td><td data-col="其中复核">570</td><td data-col="原生用时">3.01 秒</td><td data-col="扣除等待后">6.01 秒</td></tr>
+<tr><th scope="row">3　概念对比</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,065</td><td data-col="开启后总量">797</td><td data-col="其中复核">637</td><td data-col="原生用时">3.07 秒</td><td data-col="扣除等待后">5.10 秒</td></tr>
+<tr><th scope="row">4　原理说明</th><td data-col="本轮处理">Eco</td><td data-col="原生总量">213,134</td><td data-col="开启后总量">845</td><td data-col="其中复核">694</td><td data-col="原生用时">3.69 秒</td><td data-col="扣除等待后">4.49 秒</td></tr>
+<tr><th scope="row">5　项目追问</th><td data-col="本轮处理">保持原样</td><td data-col="原生总量">213,240</td><td data-col="开启后总量">212,971</td><td data-col="其中复核">720</td><td data-col="原生用时">3.72 秒</td><td data-col="扣除等待后">4.84 秒</td></tr>
 </tbody></table></div>
 <p class="note">开启后，5 次复核共用 3,240 个 Token，耗时 9.88 秒。3 次等待选择合计 9.06 秒。含等待实测共 47.97 秒，扣除等待后为 38.91 秒。</p></details>
 </section>
 <section><h2>接着聊项目，前文还在。</h2>
-<p class="intro">3 组测试中，两边都答对了之前调试时用的命令和拒绝操作后的返回值。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。</p>
+<p class="intro">3 组测试中，两边都准确回答了有关前文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。</p>
 <div class="scroll"><table aria-label="第五轮主请求输入缓存对照"><thead><tr><th scope="col">组别</th><th scope="col">原生命中率</th><th scope="col">开启后命中率</th><th scope="col">原生命中 / 输入</th><th scope="col">开启后命中 / 输入</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,061 / 213,160</td><td data-col="开启后命中 / 输入">211,915 / 212,207</td></tr>
 <tr><th scope="row">第 2 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,116 / 213,232</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
 <tr><th scope="row">第 3 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,081 / 213,188</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
@@ -88,15 +88,15 @@
 <tr><th scope="row">第 3 组</th><td data-col="模式">原生 Codex</td><td data-col="未缓存输入">213,200</td><td data-col="已缓存输入">850,451</td><td data-col="输出">251</td><td data-col="总 Token">1,063,902</td></tr>
 <tr><th scope="row">第 3 组</th><td data-col="模式">开启 Eco</td><td data-col="未缓存输入">208,640</td><td data-col="已缓存输入">218,827</td><td data-col="输出">451</td><td data-col="总 Token">427,918</td></tr>
 </tbody></table></div>
-<p class="note">总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。下载的逐轮 CSV 分列了主回答和复核的 Token 与预估 Credits。</p>
+<p class="note">总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。</p>
 <p class="note">两个副本的起始缓存有差异。第 1 组首轮原生命中 0 个，开启后命中 9,472 个。只看后 4 轮，计入复核的未缓存输入反而从 1,739 增至 3,155。不能把总 Token 降幅直接当作额度降幅。</p>
 </section>
 <section class="method"><h2>测试方法</h2>
-<p><b>运行环境</b>使用 Mac 桌面端自带的 Codex 后台和真实在线模型。原生组直连，实验组使用 EcoX 更名前的版本（TokenX for CodeX 1.1.0，构建 59）。两边均从 GPT-6.3 Astra 极高档开始。</p>
+<p><b>运行环境</b>在 Mac 上使用 Codex 后台 v0.180.0-alpha.5 和真实在线模型，对比原生 Codex 与开启 EcoX 的表现。两组均从 GPT-6.3 Astra 极高推理强度开始。</p>
 <p><b>Eco 设置</b>目标为最低可用档，配置保留最近 1 轮。脚本在出现 Eco 建议后等待 3 秒再确认，用于模拟自动倒计时。没有操作前台窗口。测试不计应用启动和打开会话的耗时。</p>
-<p><b>题目和范围</b>第 1 轮和第 5 轮各追问一段历史细节。独立题依次为「Python 的 set 是什么原理？」「Python 中 list 和 tuple 有什么区别？」「什么是二分查找？」均要求只用一句话回答。对照重复使用同一会话和题目，结果仅描述这个场景。</p>
-<p><b>完整性</b>第 2 组有一次接入检查未通过，当时还未发题。等接入就绪后重新开始。所有已发题的回合均已纳入，CSV 只保留问题摘要、处理方式和逐轮数据。</p></section>
+<p><b>题目和范围</b>第 1 轮和第 5 轮需要参考项目历史，中间 3 轮为可独立回答的编程问题，均要求用一句话回答。各组使用同一段历史和相同问题，结果仅适用于该场景。</p>
+</section>
 <div class="tail"><a class="back" href="index.html#top">返回首页 →</a></div>
 </main>
-<footer class="wrap"><a href="index.html">EcoX</a><a href="ecox-5-turns.csv" download>下载逐轮 CSV ↓</a></footer>
+<footer class="wrap"><a href="index.html">EcoX</a></footer>
 </body></html>

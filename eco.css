@@ -484,7 +484,7 @@ dialog{padding:24px}
 .normal+.reply:before{color:#74ecf0}
 #report .saving{border:0;padding:0;margin:0}
 #report .saving strong{color:var(--hi)}
-#report .recall:last-child strong{color:#74ecf0}
+
 #report .split-proof{grid-template-columns:1fr 1fr 1.1fr}
 #demo-title em{white-space:nowrap}
 @media(max-width:800px){

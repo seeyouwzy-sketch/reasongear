@@ -492,7 +492,7 @@ dialog{padding:24px}
 .normal+.reply:before{color:#74ecf0}
 #report .saving{border:0;padding:0;margin:0}
 #report .saving strong{color:var(--hi)}
-#report .recall:last-child strong{color:#74ecf0}
+
 #report .split-proof{grid-template-columns:1fr 1fr 1.1fr}
 #demo-title em{white-space:nowrap}
 @media(max-width:800px){
@@ -652,7 +652,6 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "已扣除选择等待，含复核": "Excludes decision time, includes review",
   "按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖前文的任务越多，能用 Eco 的机会通常越少。": "Credit estimates use recorded cache hits and standard rates. With no first-turn cache hits on either side, estimated savings fall to 12.7%. Cache hit rates are weighted by input tokens. Each run included three independent questions with one-sentence answers. More context-dependent work usually means fewer opportunities to use Eco.",
   "3 组完整结果": "All three runs",
-  "下载逐轮 CSV": "Download CSV",
   "5 轮平均实测 47.51 秒，扣除平均 9.06 秒的选择等待后，估算用时 38.45 秒。相比原生的 32.07 秒，平均每轮多用 1.28 秒。": "Eco took 47.51 s on average over five turns. Subtracting 9.06 s of decision time gives an estimated 38.45 s, or 1.28 s extra per turn compared with 32.07 s for native Codex.",
   "组别": "Run",
   "原生 Token": "Native tokens",
@@ -687,7 +686,6 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "汇总 3 组的首轮请求，原生共命中 6,912 个缓存 Token，开启 Eco 后共命中 31,232 个。这个起点对 Eco 有利，不能全部归因于换挡。": "Across the three first turns, native Codex had 6,912 cached tokens and Eco had 31,232. This gave Eco a head start independent of its decisions.",
   "仅将两边首轮已缓存输入改按普通输入计算，保持输入总量、输出、复核及后 4 轮记录不变。此时每组预估从 51.40 降到 44.85 Credits，少用 6.55 Credits，约": "Pricing all first-turn cached inputs as new, with total input, output, reviews and the last four turns unchanged, lowers estimated usage from 51.40 to 44.85 credits per run, saving 6.55 credits or about",
   "。这是用同一份数据重算的假设场景，未另跑一组。": ". This is a recalculation using the same data.",
-  "怎么用逐轮 CSV 复算？": "How to reproduce the estimates",
   "按": "We used",
   "OpenAI 标准速度费率 ↗": "OpenAI standard rates ↗",
   "统一估算。下表是每百万 Token 对应的 Credits。复核也按同一张表折算，第三方授权的实际用量、套餐内限额与速度设置可能影响最终结果。": "for both answers and reviews. The table gives credits per million tokens. Actual usage may vary with third-party access, plan limits and speed settings.",
@@ -701,25 +699,19 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "每个问题各用了多少？": "Usage by question",
   "第 1 轮回顾项目。中间问 3 个编程概念，3 组都使用了 Eco。第 5 轮回到项目，恢复原来的推理档位和上下文。": "Turn 1 revisited the project. Eco handled the next three programming questions in all runs. Turn 5 resumed the project with the original reasoning effort and context.",
   "第 1 组　·　少用 635,993 个 Token": "Run 1 · 635,993 fewer tokens",
-  "本轮问题": "Question",
   "本轮处理": "Decision",
   "原生总量": "Native total",
   "开启后总量": "Eco total",
   "其中复核": "Review share",
-  "1　项目中用过的模型与接口": "1 · Project model and API",
   "保持原样": "Keep settings",
   "17.59 秒": "17.59 s",
   "19.82 秒": "19.82 s",
-  "2　Python 的 set 原理": "2 · How Python sets work",
   "3.98 秒": "3.98 s",
   "5.33 秒": "5.33 s",
-  "3　list 和 tuple 的区别": "3 · Lists vs. tuples",
   "2.74 秒": "2.74 s",
   "5.16 秒": "5.16 s",
-  "4　二分查找": "4 · Binary search",
   "3.59 秒": "3.59 s",
   "4.79 秒": "4.79 s",
-  "5　回到项目，追问命令与返回值": "5 · Project command and return value",
   "3.73 秒": "3.73 s",
   "4.38 秒": "4.38 s",
   "开启后，5 次复核共用 3,151 个 Token，耗时 7.78 秒。3 次等待选择合计 9.05 秒。含等待实测共 48.53 秒，扣除等待后为 39.48 秒。": "Five reviews used 3,151 tokens and 7.78 s. Three decisions took 9.05 s. Eco took 48.53 s overall, or 39.48 s excluding decision time.",
@@ -748,7 +740,6 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "4.84 秒": "4.84 s",
   "开启后，5 次复核共用 3,240 个 Token，耗时 9.88 秒。3 次等待选择合计 9.06 秒。含等待实测共 47.97 秒，扣除等待后为 38.91 秒。": "Five reviews used 3,240 tokens and 9.88 s. Three decisions took 9.06 s. Eco took 47.97 s overall, or 38.91 s excluding decision time.",
   "接着聊项目，前文还在。": "The project context was still there.",
-  "3 组测试中，两边都答对了之前调试时用的命令和拒绝操作后的返回值。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。": "Both copies recalled the debugging command and the return value after a rejected action in all three runs. After three Eco turns, about 210,000 input tokens still hit the cache on turn 5 when the original effort resumed.",
   "原生命中率": "Native hit rate",
   "开启后命中率": "Eco hit rate",
   "原生命中 / 输入": "Native hits / input",
@@ -759,19 +750,13 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "模式": "Mode",
   "已缓存输入": "Cached input",
   "总 Token": "Total tokens",
-  "总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。下载的逐轮 CSV 分列了主回答和复核的 Token 与预估 Credits。": "Totals include input and output for answers and reviews. Cached input counts once. Output includes reasoning. The CSV separates tokens and estimated credits for answers and reviews.",
   "两个副本的起始缓存有差异。第 1 组首轮原生命中 0 个，开启后命中 9,472 个。只看后 4 轮，计入复核的未缓存输入反而从 1,739 增至 3,155。不能把总 Token 降幅直接当作额度降幅。": "In run 1, native Codex had zero cached tokens on the first turn and Eco had 9,472. Over the next four turns, new input including reviews actually increased from 1,739 to 3,155. Token savings and credit savings differ.",
   "测试方法": "Methodology",
   "运行环境": "Environment",
-  "使用 Mac 桌面端自带的 Codex 后台和真实在线模型。原生组直连，实验组使用 EcoX 更名前的版本（TokenX for CodeX 1.1.0，构建 59）。两边均从 GPT-6.3 Astra 极高档开始。": "The Mac desktop Codex backend used live models. Native Codex connected directly. Eco used an earlier build under its previous name, TokenX for CodeX 1.1.0 (59). Both started on GPT-6.3 Astra with extra high reasoning.",
   "Eco 设置": "Eco settings",
   "目标为最低可用档，配置保留最近 1 轮。脚本在出现 Eco 建议后等待 3 秒再确认，用于模拟自动倒计时。没有操作前台窗口。测试不计应用启动和打开会话的耗时。": "Lowest available effort, one recent turn retained. A script waited three seconds before confirming each Eco suggestion to simulate the countdown. No foreground interaction. Timing excludes app startup and opening conversations.",
   "题目和范围": "Questions and scope",
-  "第 1 轮和第 5 轮各追问一段历史细节。独立题依次为「Python 的 set 是什么原理？」「Python 中 list 和 tuple 有什么区别？」「什么是二分查找？」均要求只用一句话回答。对照重复使用同一会话和题目，结果仅描述这个场景。": "Turns 1 and 5 asked about earlier project details. The three independent questions asked how Python sets work, how lists differ from tuples, and what binary search is. Each required one sentence. Results apply to this conversation and these repeated questions.",
-  "完整性": "Data completeness",
-  "第 2 组有一次接入检查未通过，当时还未发题。等接入就绪后重新开始。所有已发题的回合均已纳入，CSV 只保留问题摘要、处理方式和逐轮数据。": "In run 2 a connection check failed before any question was sent. The run restarted once connected. All submitted turns are included. The CSV contains question summaries, decisions and per-turn measurements only.",
   "返回首页 →": "Back to home →",
-  "下载逐轮 CSV ↓": "Download CSV ↓",
   "在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。": "Three native and Eco comparisons in one long conversation. Five-turn token usage, estimated credits, timing and cache hits, including reviews and reporting decision time separately.",
   "全部三组累计用量和答完时间": "Usage and completion time for all runs",
   "每组五轮的预估 Credits，开启 Eco 一栏包含复核": "Five-turn credit estimates including reviews with Eco",
@@ -930,7 +915,18 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "你选择了保持原样": "You kept your settings",
   "回答时差无需行程": "No trip details needed",
   "本轮未发送行程": "Trip details omitted",
-  "已恢复东京行程": "Trip details restored"
+  "已恢复东京行程": "Trip details restored",
+  "预估额度怎么算？": "How are credits estimated?",
+  "问题类型": "Question type",
+  "1　项目回顾": "1 · Project recap",
+  "2　概念解释": "2 · Definition",
+  "3　概念对比": "3 · Comparison",
+  "4　原理说明": "4 · How it works",
+  "5　项目追问": "5 · Project follow-up",
+  "3 组测试中，两边都准确回答了有关前文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。": "Both sides correctly recalled earlier details in all three runs. After three Eco turns, turn 5 returned to the original reasoning level with about 210,000 cached input tokens.",
+  "总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。": "Totals include input and output for answers and reviews. Cached input counts once. Output includes reasoning.",
+  "在 Mac 上使用 Codex 后台 v0.180.0-alpha.5 和真实在线模型，对比原生 Codex 与开启 EcoX 的表现。两组均从 GPT-6.3 Astra 极高推理强度开始。": "We compared native Codex with EcoX enabled versus disabled on Mac using Codex backend v0.180.0-alpha.5 and live models. Both started on GPT-6.3 Astra with extra high reasoning.",
+  "第 1 轮和第 5 轮需要参考项目历史，中间 3 轮为可独立回答的编程问题，均要求用一句话回答。各组使用同一段历史和相同问题，结果仅适用于该场景。": "Turns 1 and 5 required project history. The three standalone programming questions each requested a one-sentence answer. All runs used the same history and questions. Results apply to this scenario only."
 }
   window.ecoxText = text => messages[text] ?? text
   const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT)
@@ -940,16 +936,13 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
     const key = node.data.trim()
     if (Object.hasOwn(messages,key)) node.data = node.data.replace(key, () => messages[key])
   }
-  for (const attr of ['alt','aria-label','title','content']) {
+  for (const attr of ['alt','aria-label','title','content','data-col']) {
     for (const el of document.querySelectorAll('['+attr+']')) {
       const key = el.getAttribute(attr)
       if (Object.hasOwn(messages,key)) el.setAttribute(attr,messages[key])
     }
   }
-  for (const a of document.querySelectorAll('a[href="ecox-5-turns.csv"]')) {
-    a.href = 'ecox-5-turns-en.csv'
-    a.download = 'ecox-5-turns-en.csv'
-  }
+
 })()
 
 const previewLang = new URLSearchParams(location.search).get('lang')
