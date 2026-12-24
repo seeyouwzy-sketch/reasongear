@@ -141,10 +141,10 @@ dialog{padding:24px}
 .proof-bar+.proof-bar .bar i{background:var(--hi)}
 .recall{border-left:1px dashed #435d49;padding-left:11%}
 .recall h3{margin:0;font-weight:500}
-.recall strong{display:block;font:500 clamp(42px,4.55vw,70px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--hi);margin:12px 0}
+.recall strong{display:block;font:500 clamp(42px,4.55vw,70px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--white);margin:12px 0}
 .recall strong span{font-size:.64em;margin-left:.09em}
 .recall p{max-width:26em;font-size:clamp(14px,1.14vw,17px);line-height:1.6}
-.recall.saving strong{color:#d1d9dc}
+.recall.gain strong{color:var(--hi)}
 .recall.saving p{font-family:var(--mono);letter-spacing:-.04em}
 .recall.saving p,.recall h3{white-space:nowrap}
 .recall h3{font-size:clamp(14px,1.25vw,18px)}
@@ -167,8 +167,8 @@ dialog{padding:24px}
 .lab .summaryline a{font-size:15px;padding:0 18px;min-height:43px}
 .lab .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8%;border-block:1px solid var(--line);padding:26px 0;margin:24px 0 16px}
 .lab .figures>div+div{padding-left:8%;border-left:1px dashed #405747}
-.lab .figures b{display:block;font:500 clamp(31px,3.1vw,46px)/1.2 var(--mono);letter-spacing:-.065em;color:var(--hi);margin:12px 0 5px}
-.lab .figures .estimated b{color:#d1d9dc}
+.lab .figures b{display:block;font:500 clamp(31px,3.1vw,46px)/1.2 var(--mono);letter-spacing:-.065em;color:var(--white);margin:12px 0 5px}
+.lab .figures .gain b{color:var(--hi)}
 .lab .figures small{font-size:14px;color:var(--soft)}
 .lab .note{font-size:14px;color:var(--soft);max-width:62em}
 .lab #credits>.scroll tbody tr:last-child :is(td,th){color:var(--hi)}

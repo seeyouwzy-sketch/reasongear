@@ -149,10 +149,10 @@ dialog{padding:24px}
 .proof-bar+.proof-bar .bar i{background:var(--hi)}
 .recall{border-left:1px dashed #435d49;padding-left:11%}
 .recall h3{margin:0;font-weight:500}
-.recall strong{display:block;font:500 clamp(42px,4.55vw,70px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--hi);margin:12px 0}
+.recall strong{display:block;font:500 clamp(42px,4.55vw,70px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--white);margin:12px 0}
 .recall strong span{font-size:.64em;margin-left:.09em}
 .recall p{max-width:26em;font-size:clamp(14px,1.14vw,17px);line-height:1.6}
-.recall.saving strong{color:#d1d9dc}
+.recall.gain strong{color:var(--hi)}
 .recall.saving p{font-family:var(--mono);letter-spacing:-.04em}
 .recall.saving p,.recall h3{white-space:nowrap}
 .recall h3{font-size:clamp(14px,1.25vw,18px)}
@@ -175,8 +175,8 @@ dialog{padding:24px}
 .lab .summaryline a{font-size:15px;padding:0 18px;min-height:43px}
 .lab .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8%;border-block:1px solid var(--line);padding:26px 0;margin:24px 0 16px}
 .lab .figures>div+div{padding-left:8%;border-left:1px dashed #405747}
-.lab .figures b{display:block;font:500 clamp(31px,3.1vw,46px)/1.2 var(--mono);letter-spacing:-.065em;color:var(--hi);margin:12px 0 5px}
-.lab .figures .estimated b{color:#d1d9dc}
+.lab .figures b{display:block;font:500 clamp(31px,3.1vw,46px)/1.2 var(--mono);letter-spacing:-.065em;color:var(--white);margin:12px 0 5px}
+.lab .figures .gain b{color:var(--hi)}
 .lab .figures small{font-size:14px;color:var(--soft)}
 .lab .note{font-size:14px;color:var(--soft);max-width:62em}
 .lab #credits>.scroll tbody tr:last-child :is(td,th){color:var(--hi)}
@@ -563,7 +563,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
       <div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> v1.1.0</div>
       <h1 id="headline"><span>给你的 Codex</span><br><span>加个 <em>Eco 模式</em><u></u></span></h1>
       <p class="value">自动帮你节省 Codex 用量的 Mac 助手。</p>
-<p class="how">简单问题，降低推理强度，少带前文。需要前文时，自动恢复你的推理设置和完整上下文。</p>
+<p class="how">简单问题，降低推理强度，少带上下文。回到项目时，自动恢复你的推理设置和完整上下文。</p>
 <div class="features"><span>自动判断</span><span>自动切换</span><span>可手动保留设置</span></div>
 <div class="actions"><a class="cta" href="https://ecox.leonlink.top/EcoX-1.1.0-69-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#report">能省多少？ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a></div>
       <div class="meta">macOS 14+ · 通用版 · 需要 ChatGPT Plus 及以上账号登录</div>
@@ -594,8 +594,8 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
 <h2 id="result-title">同样聊 5 轮，<span>预计节省 <em>15.9%</em> 的额度。</span></h2>
 <p class="desc">在一段约 21 万 Token 的长对话里，先聊项目，中间 3 个编程小问题用 Eco 回答，再继续聊项目。</p>
 <div class="split-proof">
-<div class="recall saving"><h3>预估节省额度</h3><strong>15.9<span>%</span></strong><p>50.96 → 42.87 Credits</p></div>
-<div class="recall"><h3>Token 用量降幅</h3><strong>59.8<span>%</span></strong><p>1,063,931 → 427,854 Token</p></div>
+<div class="recall saving gain"><h3>预估节省额度</h3><strong>15.9<span>%</span></strong><p>50.96 → 42.87 Credits</p></div>
+<div class="recall gain"><h3>Token 用量降幅</h3><strong>59.8<span>%</span></strong><p>1,063,931 → 427,854 Token</p></div>
 <div class="recall"><h3>回到项目时的缓存命中率</h3>
 <strong>99.86<span>%</span></strong>
 <p>原生 99.95%，<small>差距可忽略不计。</small></p></div>
@@ -606,9 +606,9 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
 <section class="wrap block faq" id="faq">
 <div><div class="label">使用之前</div><h2>常见问题</h2></div>
 <div>
-<details><summary>Eco 模式会换掉我的模型吗？</summary><div class="inside">回答问题的仍是你在 Codex 里选的模型。Eco 只对当次提问降低推理强度、减少无关上下文。网页演示用的是「只带这一问」，你也可以在设置里保留最近几轮。回到需要前文的任务时，EcoX 会沿用你原来的设置。</div></details>
+<details><summary>Eco 模式会换掉我的模型吗？</summary><div class="inside">回答问题的仍是你在 Codex 里选的模型。Eco 只对当次提问降低推理强度、减少无关上下文。网页演示用的是「只带这一问」，你也可以在设置里保留最近几轮。回到需要上下文的任务时，EcoX 会沿用你原来的设置。</div></details>
 <details><summary>什么时候用 Eco，什么时候保持原样？</summary><div class="inside">可以单独回答的概念解释、格式比较等问题适合 Eco。Eco 回答时不调用工具。要查实时资料、读文件或按项目要求改代码时，建议保持原样。遇到误判，在 3 秒倒计时内点「保持原样」即可。</div></details>
-<details><summary>用过 Eco，接着聊还记得前文吗？</summary><div class="inside">原会话不会被改写。后面需要前文时，Codex 仍可使用项目历史，包括中间那次提问和回答。服务端缓存命中率会随输入、时间间隔等因素变化。</div></details>
+<details><summary>用过 Eco，接着聊还记得上下文吗？</summary><div class="inside">原会话不会被改写。后面需要上下文时，Codex 仍可使用项目历史，包括中间那次提问和回答。服务端缓存命中率会随输入、时间间隔等因素变化。</div></details>
 <details><summary>能自己设置或暂停 Eco 吗？</summary><div class="inside">可以。打开「Eco 设置」可选择推理档位、保留的问答轮数和项目说明。在菜单栏可以暂停 Eco 模式，或打开「Eco 记录」看每一轮的用量。</div></details>
 <details><summary>哪些内容会发给 OpenAI？</summary><div class="inside">需要在线复核时，可能会额外发送本轮文字、会话名和最近最多三轮的文字摘录，不带附件和未发送的草稿。选择「保持原样」也会计入已经发生的复核用量。若要跳过复核，请在发送前暂停 Eco 模式。<button class="inline" data-pop="privacy">数据与隐私 ↗</button></div></details>
 <details><summary>安装和登录需要什么？</summary><div class="inside">需要 macOS 14 或以上和带 Codex 的 ChatGPT 桌面端。在线复核需要符合条件的 <b>ChatGPT Plus 或 Pro</b> 账号。即使已在使用 Codex，也要单独授权 EcoX 使用套餐额度。能否开通以 OpenAI 对所选账号和工作区的授权结果为准。<br><a href="https://developers.openai.com/siwc/quickstart" target="_blank" rel="noopener noreferrer">OpenAI 授权说明 ↗</a>　<button class="inline" data-pop="guide">查看安装指南 ↗</button></div></details>
@@ -650,7 +650,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "平均每轮多用": "Extra time per turn",
   "1.28 秒": "1.28 s",
   "已扣除选择等待，含复核": "Excludes decision time, includes review",
-  "按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖前文的任务越多，能用 Eco 的机会通常越少。": "Credit estimates use recorded cache hits and standard rates. With no first-turn cache hits on either side, estimated savings fall to 12.7%. Cache hit rates are weighted by input tokens. Each run included three independent questions with one-sentence answers. More context-dependent work usually means fewer opportunities to use Eco.",
+  "按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖上下文的任务越多，能用 Eco 的机会通常越少。": "Credit estimates use recorded cache hits and standard rates. With no first-turn cache hits on either side, estimated savings fall to 12.7%. Cache hit rates are weighted by input tokens. Each run included three independent questions with one-sentence answers. More context-dependent work usually means fewer opportunities to use Eco.",
   "3 组完整结果": "All three runs",
   "5 轮平均实测 47.51 秒，扣除平均 9.06 秒的选择等待后，估算用时 38.45 秒。相比原生的 32.07 秒，平均每轮多用 1.28 秒。": "Eco took 47.51 s on average over five turns. Subtracting 9.06 s of decision time gives an estimated 38.45 s, or 1.28 s extra per turn compared with 32.07 s for native Codex.",
   "组别": "Run",
@@ -739,7 +739,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "3.72 秒": "3.72 s",
   "4.84 秒": "4.84 s",
   "开启后，5 次复核共用 3,240 个 Token，耗时 9.88 秒。3 次等待选择合计 9.06 秒。含等待实测共 47.97 秒，扣除等待后为 38.91 秒。": "Five reviews used 3,240 tokens and 9.88 s. Three decisions took 9.06 s. Eco took 47.97 s overall, or 38.91 s excluding decision time.",
-  "接着聊项目，前文还在。": "The project context was still there.",
+  "接着聊项目，上下文还在。": "The project context was still there.",
   "原生命中率": "Native hit rate",
   "开启后命中率": "Eco hit rate",
   "原生命中 / 输入": "Native hits / input",
@@ -819,11 +819,11 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "查看 3 组实测报告": "See all three runs",
   "使用之前": "Before you start",
   "Eco 模式会换掉我的模型吗？": "Does Eco switch my model?",
-  "回答问题的仍是你在 Codex 里选的模型。Eco 只对当次提问降低推理强度、减少无关上下文。网页演示用的是「只带这一问」，你也可以在设置里保留最近几轮。回到需要前文的任务时，EcoX 会沿用你原来的设置。": "Codex still answers with your selected model. Eco lowers reasoning effort and trims irrelevant context for one turn. This demo sends only the question. You can keep recent turns in Settings. When a task needs history, your usual settings return.",
+  "回答问题的仍是你在 Codex 里选的模型。Eco 只对当次提问降低推理强度、减少无关上下文。网页演示用的是「只带这一问」，你也可以在设置里保留最近几轮。回到需要上下文的任务时，EcoX 会沿用你原来的设置。": "Codex still answers with your selected model. Eco lowers reasoning effort and trims irrelevant context for one turn. This demo sends only the question. You can keep recent turns in Settings. When a task needs history, your usual settings return.",
   "什么时候用 Eco，什么时候保持原样？": "When should I keep my settings?",
   "可以单独回答的概念解释、格式比较等问题适合 Eco。Eco 回答时不调用工具。要查实时资料、读文件或按项目要求改代码时，建议保持原样。遇到误判，在 3 秒倒计时内点「保持原样」即可。": "Use Eco for standalone explanations and comparisons. Eco answers without tools. Keep your settings for live information, file access or project edits. Choose “Keep settings” during the three-second countdown to override Eco.",
-  "用过 Eco，接着聊还记得前文吗？": "Will Codex remember earlier messages?",
-  "原会话不会被改写。后面需要前文时，Codex 仍可使用项目历史，包括中间那次提问和回答。服务端缓存命中率会随输入、时间间隔等因素变化。": "Your chat stays intact. Codex can use project history, including the Eco question and answer. Cache hits depend on the input, elapsed time and server state.",
+  "用过 Eco，接着聊还记得上下文吗？": "Will Codex remember earlier messages?",
+  "原会话不会被改写。后面需要上下文时，Codex 仍可使用项目历史，包括中间那次提问和回答。服务端缓存命中率会随输入、时间间隔等因素变化。": "Your chat stays intact. Codex can use project history, including the Eco question and answer. Cache hits depend on the input, elapsed time and server state.",
   "能自己设置或暂停 Eco 吗？": "Can I customize or pause Eco?",
   "可以。打开「Eco 设置」可选择推理档位、保留的问答轮数和项目说明。在菜单栏可以暂停 Eco 模式，或打开「Eco 记录」看每一轮的用量。": "Choose reasoning effort, conversation history and project instructions in Eco settings. Pause Eco or view per-turn usage from the menu bar.",
   "哪些内容会发给 OpenAI？": "What goes to OpenAI?",
@@ -883,17 +883,17 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "，": ".",
   "。": ".",
   "自动帮你节省 Codex 用量的 Mac 助手。": "A Mac assistant that helps you save Codex credits.",
-  "简单问题，降低推理强度，少带前文。需要前文时，自动恢复你的推理设置和完整上下文。": "Chat as usual. EcoX uses less reasoning and context for simple questions. When you need earlier details, it restores your settings and full context.",
+  "简单问题，降低推理强度，少带上下文。回到项目时，自动恢复你的推理设置和完整上下文。": "Chat as usual. EcoX uses less reasoning and context for simple questions. When you need earlier details, it restores your settings and full context.",
   "自动判断": "Auto-detect",
   "自动切换": "Auto-switch",
   "可手动保留设置": "You can override",
   "独立提问": "Quick question",
-  "需要前文": "Needs context",
+  "需要上下文": "Needs context",
   "你只管问，": "You ask. ",
   "EcoX 自动判断。": "EcoX decides.",
   "正在规划东京旅行？试着插问一句时差，再接着聊行程。": "Planning a trip to Tokyo? Ask about the time difference, then pick up where you left off.",
   "默认模式": "Default",
-  "带上完整前文": "Full context",
+  "带上完整上下文": "Full context",
   "Codex　/　东京旅行": "Codex / Tokyo trip",
   "交互演示 · 耗时模拟": "Demo · Simulated timing",
   "之前定好的东京行程": "Your Tokyo plans",
@@ -923,7 +923,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "3　概念对比": "3 · Comparison",
   "4　原理说明": "4 · How it works",
   "5　项目追问": "5 · Project follow-up",
-  "3 组测试中，两边都准确回答了有关前文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。": "Both sides correctly recalled earlier details in all three runs. After three Eco turns, turn 5 returned to the original reasoning level with about 210,000 cached input tokens.",
+  "3 组测试中，两边都准确回答了有关上下文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。": "Both sides correctly recalled earlier details in all three runs. After three Eco turns, turn 5 returned to the original reasoning level with about 210,000 cached input tokens.",
   "总 Token 包含主请求和在线复核的输入与输出。缓存输入只计一次，输出已包含推理用量。": "Totals include input and output for answers and reviews. Cached input counts once. Output includes reasoning.",
   "在 Mac 上使用 Codex 后台 v0.180.0-alpha.5 和真实在线模型，对比原生 Codex 与开启 EcoX 的表现。两组均从 GPT-6.3 Astra 极高推理强度开始。": "We compared native Codex with EcoX enabled versus disabled on Mac using Codex backend v0.180.0-alpha.5 and live models. Both started on GPT-6.3 Astra with extra high reasoning.",
   "第 1 轮和第 5 轮需要参考项目历史，中间 3 轮为可独立回答的编程问题，均要求用一句话回答。各组使用同一段历史和相同问题，结果仅适用于该场景。": "Turns 1 and 5 required project history. The three standalone programming questions each requested a one-sentence answer. All runs used the same history and questions. Results apply to this scenario only."

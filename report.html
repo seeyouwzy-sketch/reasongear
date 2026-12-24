@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#080d0c">
 <title>EcoX · 长会话实测报告</title>
 <meta name="description" content="在同一个长会话里，分别用原生 Codex 和 Eco 模式做 3 组对比，计入在线复核、单列选择等待，看 5 轮对话的总 Token、预估 Credits、用时和回到项目后的缓存。">
-<script defer src="en.js?v=report2"></script>
-<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=silver1">
+<script defer src="en.js?v=gain1"></script>
+<link rel="icon" href="x.svg"><link rel="stylesheet" href="eco.css?v=gain1">
 </head>
 <body class="lab">
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="wordmark">Eco<span>X</span></span><small>Eco Mode for Codex</small></a><a class="back" href="index.html#report">← 返回首页</a></div></header>
@@ -16,12 +16,12 @@
 <h1>聊项目时插问 3 次，<br>能省多少 Token 和额度？</h1>
 <p class="desc">从一段约 21 万 Token 的真实编程对话出发，每组开两个副本，分别用原生 Codex 和开启 Eco 的 Codex 各问相同的 5 个问题。共完成 3 组、30 轮。</p>
 <div class="figures">
-<div>5 轮总 Token 降幅<b>59.8%</b><small>平均少用 636,077 个</small></div>
-<div class="estimated">预估 Credits 降幅<b>15.9%</b><small>平均少用 8.09 Credits</small></div>
+<div class="gain">5 轮总 Token 降幅<b>59.8%</b><small>平均少用 636,077 个</small></div>
+<div class="gain">预估 Credits 降幅<b>15.9%</b><small>平均少用 8.09 Credits</small></div>
 <div>项目追问缓存命中率<b>99.86%</b><small>原生 99.95%</small></div>
 <div>平均每轮多用<b>1.28 秒</b><small>已扣除选择等待，含复核</small></div>
 </div>
-<p class="note">按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖前文的任务越多，能用 Eco 的机会通常越少。</p>
+<p class="note">按实际缓存记录和标准费率折算 Credits。若把双方首轮缓存命中都设为零，预估降幅为 12.7%。项目追问缓存命中率按输入量加权。每组包含 3 个只需一句话回答的独立问题。日常工作中，依赖上下文的任务越多，能用 Eco 的机会通常越少。</p>
 <section><div class="summaryline"><h2>3 组完整结果</h2></div>
 <p class="intro">5 轮平均实测 47.51 秒，扣除平均 9.06 秒的选择等待后，估算用时 38.45 秒。相比原生的 32.07 秒，平均每轮多用 1.28 秒。</p>
 <div class="scroll"><table aria-label="全部三组累计用量和答完时间"><thead><tr><th scope="col">组别</th><th scope="col">原生 Token</th><th scope="col">开启 Eco 后的 Token</th><th scope="col">降幅</th><th scope="col">原生用时</th><th scope="col">扣除等待后</th><th scope="col">每轮多用</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生 Token">1,063,829</td><td data-col="开启 Eco 后的 Token">427,836</td><td data-col="降幅">59.783%</td><td data-col="原生用时">31.63 秒</td><td data-col="扣除等待后">39.48 秒</td><td data-col="每轮多用">1.57 秒</td></tr>
@@ -71,8 +71,8 @@
 </tbody></table></div>
 <p class="note">开启后，5 次复核共用 3,240 个 Token，耗时 9.88 秒。3 次等待选择合计 9.06 秒。含等待实测共 47.97 秒，扣除等待后为 38.91 秒。</p></details>
 </section>
-<section><h2>接着聊项目，前文还在。</h2>
-<p class="intro">3 组测试中，两边都准确回答了有关前文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。</p>
+<section><h2>接着聊项目，上下文还在。</h2>
+<p class="intro">3 组测试中，两边都准确回答了有关上下文细节的追问。中间 3 轮使用 Eco，第 5 轮恢复原来的推理强度后，仍有约 21 万个输入 Token 命中缓存。</p>
 <div class="scroll"><table aria-label="第五轮主请求输入缓存对照"><thead><tr><th scope="col">组别</th><th scope="col">原生命中率</th><th scope="col">开启后命中率</th><th scope="col">原生命中 / 输入</th><th scope="col">开启后命中 / 输入</th></tr></thead><tbody><tr><th scope="row">第 1 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,061 / 213,160</td><td data-col="开启后命中 / 输入">211,915 / 212,207</td></tr>
 <tr><th scope="row">第 2 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,116 / 213,232</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
 <tr><th scope="row">第 3 组</th><td data-col="原生命中率">99.95%</td><td data-col="开启后命中率">99.86%</td><td data-col="原生命中 / 输入">213,081 / 213,188</td><td data-col="开启后命中 / 输入">211,915 / 212,202</td></tr>
