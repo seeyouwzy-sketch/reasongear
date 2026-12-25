@@ -515,7 +515,12 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
 .mast{padding-block:42px;min-height:calc(100svh - 75px);grid-template-columns:45% 55%}
 .lead .features{display:none}
 .lead h1{font-size:clamp(54px,5.8vw,90px)}
-.mast .lead .how{max-width:23em}
+.mast .lead .how{max-width:none;padding-left:14px;border-left:2px solid var(--hi);line-height:1.75;color:#b9c9c1}
+.mast .how span{display:block}
+html[lang=zh-CN] .mast .lead .how{max-width:none;text-wrap:wrap;font-size:clamp(14px,1.38vw,18px)}
+.demo-frame{margin:0;width:100%;min-width:0}
+.demo-frame figcaption{text-align:center;margin-top:12px;font-size:13px;line-height:1.5;color:#9fb3a9}
+@media(max-width:580px){.demo-frame figcaption{font-size:12px}.mast .lead .how{padding-left:10px}}
 .story{--cyan:#d1d9dc;--tone:var(--cyan);position:relative;width:100%;max-width:700px;margin:auto;min-width:0;background:radial-gradient(ellipse at 85% 82%,#17342c48,transparent 55%),#0e1614;border:1px solid #354b42;border-radius:21px;box-shadow:0 32px 80px #0007;overflow:hidden;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#deede5;isolation:isolate}
 .story.eco{--tone:var(--hi)}
 .chrome,.toolrow,.playbar,.route,.divider{display:flex;align-items:center}
@@ -574,12 +579,12 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
       <div class="tag"><i></i> macOS 菜单栏助手 <span>/</span> v1.1.0</div>
       <h1 id="headline"><span>给你的 Codex</span><br><span>加个 <em>Eco 模式</em><u></u></span></h1>
       <p class="value">自动帮你节省 Codex 用量的 Mac 助手。</p>
-<p class="how">简单问题，轻量推理，精简上下文。复杂问题或关联提问，恢复原有推理强度和完整上下文。</p>
+<p class="how"><span>简单问题，轻量推理，精简上下文。</span><span>复杂问题，恢复原有推理强度和完整上下文。</span></p>
 <div class="features"><span>自动判断</span><span>自动切换</span><span>可手动保留设置</span></div>
 <div class="actions"><a class="cta" href="https://ecox.leonlink.top/EcoX-1.1.0-74-universal.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a class="secondary" href="#report">能省多少？ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a></div>
       <div class="meta">macOS 14+ · 通用版 · 需要 ChatGPT Plus 及以上账号登录</div>
     </div>
-    <section class="story" aria-label="EcoX demo">
+    <figure class="demo-frame"><section class="story" aria-label="EcoX demo">
 <div class="chrome"><i></i><i></i><i></i><strong>Codex</strong><span>/</span><span id="trip"></span><small id="history"></small></div>
 <div class="viewport"><div class="tape">
 <div id="past">
@@ -598,7 +603,7 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
 <div class="writer"><div id="typed"></div><div class="toolrow"><span>＋</span><b id="strength"></b><strong id="send">↑</strong></div></div>
 <iframe id="visitor" title="EcoX Night Runner"></iframe>
 <div class="playbar"><button id="play"></button><button class="chapter"></button><button class="chapter"></button><button class="chapter"></button><button id="restart">↺</button></div>
-</section></div></section>
+</section><figcaption>为方便观看，演示中的倒计时已放慢。实际倒计时为 3 秒。</figcaption></figure></div></section>
 <div id="data"></div>
 <section id="report" class="wrap block" aria-labelledby="result-title">
 <div class="proof-head"><div class="label">实测收益</div><small>3 组实测平均值 · 每组 5 轮</small></div>
@@ -894,7 +899,9 @@ html[lang=zh-CN] .lead .how{max-width:25em;text-wrap:balance}
   "，": ".",
   "。": ".",
   "自动帮你节省 Codex 用量的 Mac 助手。": "A Mac assistant that helps you save Codex credits.",
-  "简单问题，轻量推理，精简上下文。复杂问题或关联提问，恢复原有推理强度和完整上下文。": "EcoX uses lighter reasoning and less context for simple questions. For complex questions or related follow-ups, it restores your original reasoning level and full context.",
+  "简单问题，轻量推理，精简上下文。": "Simple questions use lighter reasoning and less context.",
+  "复杂问题，恢复原有推理强度和完整上下文。": "Complex questions restore your original reasoning level and full context.",
+  "为方便观看，演示中的倒计时已放慢。实际倒计时为 3 秒。": "Countdown slowed for this demo. In the app, it lasts 3 seconds.",
   "自动判断": "Auto-detect",
   "自动切换": "Auto-switch",
   "可手动保留设置": "You can override",
