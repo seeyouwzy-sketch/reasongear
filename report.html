@@ -99,4 +99,23 @@
 <div class="tail"><a class="back" href="index.html#top">返回首页 →</a></div>
 </main>
 <footer class="wrap"><a href="index.html">EcoX</a></footer>
-</body></html>
+<script>
+(()=>{
+if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||/bot\b|crawler|spider|headless|preview/i.test(navigator.userAgent))return;
+const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Macintosh/.test(ua)?'mac':/Windows/.test(ua)?'windows':/Linux/.test(ua)?'linux':'other',
+browser=/MicroMessenger/i.test(ua)?'wechat':/Edg/.test(ua)?'edge':/Firefox|FxiOS/.test(ua)?'firefox':/Chrome|CriOS/.test(ua)?'chrome':/Safari/.test(ua)?'safari':'other',
+lang=/^zh/i.test(navigator.language)?'zh':/^en/i.test(navigator.language)?'en':'other',
+screenType=/iPad/.test(ua)||os==='ios'&&!/iPhone/.test(ua)||os==='android'&&!/Mobile/.test(ua)?'tablet':/Mobile|iPhone/.test(ua)?'mobile':'desktop';
+let source='direct';
+if(document.referrer){try{const h=new URL(document.referrer).hostname;source=h===location.hostname?'internal':/(^|\.)github\.com$/.test(h)?'github':/(^|\.)(google|bing|baidu|duckduckgo)\./.test(h)?'search':/(^|\.)(weibo|reddit|x|twitter|zhihu|xiaohongshu|weixin\.qq)\./.test(h)?'social':'other'}catch{}}
+function count(event,item){fetch('/_pulse/'+[event,item,os,browser,lang,source,screenType].join('/'),{cache:'no-store',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}
+function page(){if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',page);count('view',location.pathname.endsWith('report.html')?'report':'home')}
+document.addEventListener('visibilitychange',page);page();
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a,button');if(!a||!e.isTrusted)return;
+ if(a.href&&/\.dmg$/i.test(a.href))count('download',a.closest('dialog')?'install':'hero');
+ if(a.dataset.pop==='support')count('coffee','footer');
+ if(a.dataset.pop==='guide')count('guide',a.closest('nav')?'nav':'faq');
+},true)
+})();
+</script></body></html>
