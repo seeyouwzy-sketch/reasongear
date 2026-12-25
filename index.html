@@ -1067,6 +1067,20 @@ window.seekStory=ms=>{if(ms<time||ms-time>1000){petState='';override=null}time=m
 })()
 </script><script>if(document.documentElement.lang.startsWith('en'))document.getElementById('pulse-note').textContent="Hourly page views, download clicks and file transfers are aggregated by source category, device, OS, browser and language. No tracking cookies, full IPs or referrer URLs are stored for analytics. Do Not Track or GPC disables browser events.";</script><script>
 (()=>{
+const skip=()=>{try{return document.cookie.split(/; */).includes('__Host-ecox_skip=1')}catch{return false}};
+const opt=location.hash==='#exclude-my-visits';
+if(opt||skip()){
+ try{document.cookie='__Host-ecox_skip=1; Path=/; Max-Age=31536000; Secure; SameSite=Lax'}catch{}
+ if(opt){
+  history.replaceState(null,'',location.pathname+location.search);
+  const zh=document.documentElement.lang.startsWith('zh');
+  const msg=skip()?(zh?'此浏览器已排除统计':'This browser is excluded from analytics'):(zh?'请允许本站 Cookie 后重试':'Allow cookies for this site and retry');
+  const badge=document.createElement('div');badge.textContent=msg;badge.role='status';
+  badge.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99999;color:#c5ff95;background:#101b17;border:1px solid #547345;padding:12px 20px;border-radius:14px;text-align:center';
+  document.body.appendChild(badge);const title=document.title;document.title=msg+' · EcoX';setTimeout(()=>{badge.remove();document.title=title},9000)
+ }
+ return
+}
 if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||/bot\b|crawler|spider|headless|preview/i.test(navigator.userAgent))return;
 const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Macintosh/.test(ua)?'mac':/Windows/.test(ua)?'windows':/Linux/.test(ua)?'linux':'other',
 browser=/MicroMessenger/i.test(ua)?'wechat':/Edg/.test(ua)?'edge':/Firefox|FxiOS/.test(ua)?'firefox':/Chrome|CriOS/.test(ua)?'chrome':/Safari/.test(ua)?'safari':'other',
@@ -1074,7 +1088,7 @@ lang=/^zh/i.test(navigator.language)?'zh':/^en/i.test(navigator.language)?'en':'
 screenType=/iPad/.test(ua)||os==='ios'&&!/iPhone/.test(ua)||os==='android'&&!/Mobile/.test(ua)?'tablet':/Mobile|iPhone/.test(ua)?'mobile':'desktop';
 let source='direct';
 if(document.referrer){try{const h=new URL(document.referrer).hostname;source=h===location.hostname?'internal':/(^|\.)github\.com$/.test(h)?'github':/(^|\.)(google|bing|baidu|duckduckgo)\./.test(h)?'search':/(^|\.)(weibo|reddit|x|twitter|zhihu|xiaohongshu|weixin\.qq)\./.test(h)?'social':'other'}catch{}}
-function count(event,item){fetch('/_pulse/'+[event,item,os,browser,lang,source,screenType].join('/'),{cache:'no-store',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}
+function count(event,item){if(skip())return;fetch('/_pulse/'+[event,item,os,browser,lang,source,screenType].join('/'),{cache:'no-store',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}
 function page(){if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',page);count('view',location.pathname.endsWith('report.html')?'report':'home')}
 document.addEventListener('visibilitychange',page);page();
 document.addEventListener('click',e=>{
